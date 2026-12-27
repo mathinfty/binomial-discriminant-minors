@@ -1,0 +1,3725 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\csch}{csch}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wid}{\mathcal M}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\title{\bfseries The order of total positivity of the\\ reduced binomial discriminant}
+\author{}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $R_n$ be the largest order of total nonnegativity of the
+Toeplitz matrix formed from the coefficients of the reduced
+binomial discriminant of degree $\binom n3$. We prove that
+$c n\le R_n\le C n$ for absolute positive constants and all
+sufficiently large $n$. Up to the lower bound, every minor allowed
+by the band is strictly positive. In particular this proves
+Sokal's strict log-concavity conjecture for all sufficiently
+large $n$. We give uniform relative asymptotics for consecutive
+minors and their log-concavity gaps. A first correction to the
+leading determinant formula is necessary at order $n^{2/3}$.
+The lower bound uses Fourier estimates, two particle flows
+and a contour constructed from the semicircle measure.
+For the upper bound we relate the order of total positivity
+of a probability law to its exponential moments at a Fourier
+zero and apply the result to a critical Curie--Weiss zero.
+\end{abstract}
+
+\section{Results}
+
+Put $N=\binom n2$, $L=\binom n3$ and, for $n\ge 2$, let
+\[
+ F_n(x,q)=\sum_{k=0}^n\binom nk q^{\binom k2}x^k,\qquad
+ P(q)=\frac{J_n(q)}{n^n}=
+       \frac{\Disc_x F_n(x,q)}{n^n q^{2L}(1-q)^N}
+       =\sum_{j=0}^L p_j q^j .
+\]
+Write $p_j=0$ outside this range. Sokal
+\cite[slides 32--34]{Sokal} conjectured that the $p_j$ in
+$[0,L]$ are strictly positive and that the sequence is strictly
+log-concave. We use the proof of positivity in \cite{Pos},
+including its integer array expansion. Our main theorem strengthens
+the proposed log-concavity in the large-$n$ regime.
+
+A sequence is a P\'olya frequency sequence of order $r$
+($\mathrm{PF}_r$) if every minor of order at most $r$ of its
+Toeplitz matrix is nonnegative. We use the term total positivity
+with this non-strict convention, specifying strict inequalities
+separately. Let
+\[
+ R_n=\sup\{r\in\mathbb N:(p_j)_{j\in\mathbb Z}
+                          \text{ is }\mathrm{PF}_r\}.
+\]
+We call a minor of $(p_{b-a})_{a,b\in\mathbb Z}$ with increasing
+row and column indices $a_i,b_i$ admissible if
+$0\le b_i-a_i\le L$ for every $i$.
+
+\begin{theorem}\label{th:pf}
+There are absolute constants $c,C>0$ such that for all sufficiently
+large $n$,
+\[
+                          cn\le R_n\le C n .
+\]
+Through order $cn$ all admissible minors are strictly positive
+and all other minors vanish.
+\end{theorem}
+
+Thus for all sufficiently large $n$, the coefficients of $J_n$
+satisfy Sokal's Conjecture~2 at every interior index.
+The threshold in $n$ is not explicit. We do not obtain the
+inequality for every finite $n$. The Hankel questions of
+\cite[slide 34]{Sokal} concern different values of $n$ in a
+single determinant and remain separate.
+
+For a more precise statement define
+\[
+ \Delta_r(j)=\det(p_{j+b-a})_{0\le a,b<r},\qquad
+ \Delta_0(j)=1,\qquad T(s)=\log P(e^s).
+\]
+For $0<j<L$ put $k=\min(j,L-j)$, let $s_j$ solve $T'(s_j)=j$,
+and set $\sigma_j^2=T''(s_j)$ and $v_j=k/\sigma_j^2$.
+Indeed $T'$ and $T''$ are the mean and variance of the probability
+distribution proportional to $p_\ell e^{s\ell}$. The mean increases
+strictly from $0$ to $L$ when $L>0$. At $j=0,L$ set $k=0$, $v_j=1$.
+
+Write
+\[
+      D_r(j)=v_j^{\binom r2}
+                 \prod_{\ell=0}^{r-1}\frac{\ell!\,k!}{(k+\ell)!}
+      \qquad(r\ge0).
+\]
+\begin{theorem}\label{th:asym}
+For an absolute $c>0$, uniformly in $0\le j\le L$ and
+$1\le r\le cn$,
+\begin{align}
+ \frac{\Delta_r(j)}{p_j^r}
+    &=(1+o(1))D_r(j)\exp(C_r(j)),\label{eq:one}\\
+ C_0(j)&=0,\qquad C_{r+1}(j)-2C_r(j)+C_{r-1}(j)=o(1).\label{eq:corr}
+\end{align}
+The real corrections are specified in \eqref{eq:lin-edge} and
+\eqref{eq:lin-bulk} below and vanish when $k=0$.
+For any fixed $\beta<1$ and $\epsilon>0$,
+\begin{equation}\label{eq:size}
+ C_r(j)=O_{\beta,\epsilon}(r^3n^{-2+\epsilon}),\qquad
+ C_{r+1}(j)-C_r(j)=O_{\beta,\epsilon}((r+1)^2n^{-2+\epsilon})
+                  \qquad(r\le n^\beta).
+\end{equation}
+At the interior saddles, $\sigma_j^2\asymp k(1+k/N)$,
+with $\sigma_j^2\sim k(1+k/N)$ whenever $k=o(n^3)$.
+For the full range $0\le j\le L$, $1\le r\le cn$,
+\begin{equation}\label{eq:curv}
+ 1-\frac{\Delta_r(j-1)\Delta_r(j+1)}{\Delta_r(j)^2}
+                 =(1+o(1))\,\frac{r v_j}{k+r}.
+\end{equation}
+\end{theorem}
+
+Indeed, Desnanot--Jacobi identifies the left side of
+\eqref{eq:curv} with $\Delta_{r-1}(j)\Delta_{r+1}(j)/\Delta_r(j)^2$.
+By reducing $c$ to include $r+1$, \eqref{eq:one} and \eqref{eq:corr}
+give the asserted gap. We may also reduce $c$ to account for the
+integer part in Theorem~\ref{th:pf}.
+The smallest relative gap for the coefficients has order $n^{-4}$.
+The edge factor $k/(k+1)$ in the interior formula for $r=1$
+matters even in the limit when $k$ stays bounded.
+
+\begin{corollary}\label{cor:sharp}
+The equivalent $\Delta_r(j)\sim p_j^r D_r(j)$ holds uniformly
+for $r\le n^\beta$ when $\beta<2/3$. It fails in general for
+$r$ of order $n^{2/3}$. More precisely, for every sufficiently
+small fixed $c'>0$, $k=\lfloor c'N\rfloor$ and
+$r\sim u n^{2/3}$ with $u>0$,
+\[
+     \frac{\Delta_r(j)}{p_j^r D_r(j)}
+      \ \longrightarrow\
+             \exp\left(-\frac{u^3 c'}{3(1+c')}\right).
+\]
+\end{corollary}
+
+The first assertion follows from \eqref{eq:size}. We prove the
+limit in Section~\ref{sec:snbg}. In fact, with
+\begin{equation}\label{eq:lin-U}
+ {\cal U}_j=\frac{T^{(4)}(s_j)}{12\sigma_j^4}
+     -\frac{T'''(s_j)^2}{6\sigma_j^6}
+     -\frac1{12\sigma_j^2}+\frac1{6k},
+\end{equation}
+for every fixed $\beta<3/4$ we have
+\begin{equation}\label{eq:lin-first}
+        C_r(j)=r^3{\cal U}_j+o(1)
+                    \qquad(1\le r\le n^\beta,\quad 0<j<L).
+\end{equation}
+The cancellation in \eqref{eq:lin-U} matters at the ends, where
+the individual terms can be of order one. For the full range
+$r\le cn$, Section~\ref{sec:lin-corr} explains how to calculate
+the correction to additive error $o(1)$ from $O(\log n)$ derivatives
+at the real saddle.
+
+\paragraph{Proof outline.}
+Fourier decay away from the saddle follows from local changes
+of integer arrays at central and negative tilts and from
+a tree expansion for large positive tilts. Outside the two
+endpoint regimes we need a disk about the saddle, zero-free
+through radius $c\sqrt n$ in standardized coordinates. The
+difficult case occurs when the limiting circular gap
+closes at $ns=4$. We control the spacing and velocities of
+the zeros down to the spacing of individual pairs. An
+inverse-square Laplacian estimate on arbitrary ordered points
+then enables us to continue the flow along complex segments
+throughout the required disk.
+
+Near either end, comparison with a negative binomial series leads
+to a finite tridiagonal matrix. In the remaining range we use
+a contour on which the contribution linear in the fluctuation
+of the empirical eigenvalue measure cancels identically.
+The quadratic fluctuation is small in exponential mean.
+We keep the deterministic part of the exponent and control its
+second differences as the order varies. For the upper bound we
+exhibit a Fourier zero at a real tilt near $4/n$ and use two
+trigonometric waves to test variation diminution.
+
+\paragraph{Related work.}
+The consecutive determinant integral used here appears in
+Katkova \cite[Lemma 1]{Katkova}. For the Riemann xi coefficients
+Micha{\l}owski \cite[Theorem 1.1]{Mich} gives positivity of
+consecutive minors of order $r$ at indices $k\ge10^{18}r^3$.
+Banerjee, Bringmann and Rolen \cite[Theorem 1.15]{BBR} give
+fixed-order results for arithmetic sequences. For saddle
+expansions of high powers of an analytic function see
+De Angelis \cite{DeA}. Our problem has a changing generating
+polynomial, two finite endpoints and a transition within the
+range of the saddle.
+
+Our contour uses the one-variable free transport equation
+of Guionnet and Shlyakhtenko \cite{GS}. For changes of variables
+in real log gases and the expansion around the equilibrium measure
+see Shcherbina \cite[(1.15)--(1.16), (2.1)--(2.3)]{Sh}
+and Bekerman, Lebl\'e and Serfaty \cite[(4.9)--(4.14)]{BLS}. Guionnet, Kozlowski and Little
+\cite{GKL} study partition function expansions for complex
+polynomial potentials. Here the analytic control of the logarithm
+is local, the potential varies with the saddle and the order,
+and we estimate the rest of the integration path by real
+Fourier bounds.
+
+The circular polynomials are unitary Hermite polynomials up to
+normalization and a change of variable. See Kabluchko \cite{Kab}
+for their connection to the Curie--Weiss model and limiting zero
+distributions. Li, Hu and Wang \cite{LHW} study asymptotic
+expansions of these polynomials including the critical regime.
+We need bounds on the discriminant, involving all the zeros
+simultaneously. Our upper bound uses the critical scaling of
+Fisher zeros studied in \cite{KBHK}. For comparison, the
+degree-dependent zero exclusion of Schoenberg \cite{Sch}
+(see \cite[Theorem 5.7]{AGT}) applied to the same zero gives only
+$R_n=O(n^{3/2})$.
+
+For collisions under the additive polynomial heat flow, Schubr
+\cite[Sections 5--6]{Schubr} uses real closing rates and studies
+the critical Pearcey integral. Here the angular heat flow is
+periodic and the second real flow has a hyperbolic kernel.
+We prove the continuation estimates directly. The order bounds
+do not require identifying the nearest Pearcey collision.
+
+Throughout, constants in asymptotic estimates can depend on
+fixed parameters specified in the argument, but not on a
+varying saddle, minor or particle index unless indicated.
+In upper bounds for logarithmic moduli we set $\log 0=-\infty$.
+
+\section{Fourier bounds from local changes of the arrays}
+\label{sec:sokal-array-Fourier}
+
+Write \(d=n-1,\ L=\binom n3,\ P=P_d=J_n/n^n\).
+We use the positive expansion of \(P\) by arrays of exponent \(W-2L\)
+from \cite[Section 5]{Pos}, which we specify below.
+This section handles all tilts \(e^s\) near 1 with \(ns\) bounded above.
+
+\begin{theorem}\label{th:sokal-array-Fourier}
+For every fixed \(H\ge1\) there exist \(c,s_0>0\) such that for
+all sufficiently large \(n\), \(-s_0\le s\le H/n\) and
+\(-\pi\le\theta\le\pi\),
+\begin{equation}\label{eq:sqf-main}
+ \left|\frac{P(e^{s+i\theta})}{P(e^s)}\right|
+ \le 2\exp\left(-c\min\left\{
+               \frac{n^2\theta^2}{(|s|+1/n)^2},\,n^2\right\}\right).
+\end{equation}
+\end{theorem}
+
+In this section only, put \(T=\max(1,-ds)\) and \(b=d/T\). We assume \(b\) exceeds a
+sufficiently large constant depending on \(H\), as can be ensured
+by decreasing \(s_0\) and increasing \(n\). All constants below may
+depend on \(H\). Use probability proportional to \(\exp(sW)\) on
+the complete arrays. Our aim is the bound
+\begin{equation}\label{eq:sqf-array}
+    |\mathbb E e^{i\theta W}|
+        \le 2\exp\{-c d^2\min(b^2\theta^2,1)\}.
+\end{equation}
+
+\subsection{A field on a triangle}
+
+Use sites \(v=(x,y)\) with \(x,y\) nonnegative integers and
+\(r=x+y+1\le d\). Put \(S_v=s_{r,x}\), \(z_v=S_v/r\).
+Here \(u_r(a)=a-\lfloor a/r\rfloor\).
+The constraints in all but the top row are
+\begin{equation}\label{eq:sqf-grid}
+   u_{r+1}(S_{x+1,y})\le S_{x,y}<u_{r+1}(S_{x,y+1}).
+\end{equation}
+On the top row \(S_v\in[d(d-x-1),d(d-x))\). In particular
+\[
+     0\le z_v\le d,\qquad
+     z_{x+1,y}\le z_{x,y}\le z_{x,y+1}.
+\]
+Indeed \(u_{r+1}(a)/r=a/(r+1)+\{a/(r+1)\}/r\), where
+\(\{\cdot\}\) denotes fractional part. Conversely a normalized gap of
+at least \(1/r\) in the indicated direction ensures the corresponding
+constraint in \eqref{eq:sqf-grid}. Each edge constraint is preserved
+under coordinatewise maxima of two admissible assignments to its
+endpoints, and also under coordinatewise minima, by monotonicity of
+\(u_{r+1}\).
+
+For \(r<d\) the local exponent at \(v\) can be written
+\begin{equation}\label{eq:sqf-w}
+    w_v=\max\{B_v-1-S_v,\ \lfloor z_v\rfloor\},\qquad
+    B_v=\begin{cases}
+       u_{r+2}(S_{x+1,y+1})& r\le d-2,\\
+       d(d-x-1)&r=d-1 .
+    \end{cases}
+\end{equation}
+For if \(B_v=(r+1)k+\tau\) with \(0\le\tau\le r\), the switch
+in the array formula is \(c_{r+1}(B_v)=rk+\max(0,\tau-1)\).
+Below that label the first entry is larger and at or above it
+the second is at least as large. On the top row \(w_v=\lfloor z_v\rfloor\).
+The other summands of \(W\) are the boundary values
+\(u_{x+1}(S_{x,0})\) for \(1\le x\le d-1\).
+
+The identity in \cite[Section 5]{Pos} states that $P(q)=\sum q^{W-2L}$
+over exactly these integer arrays. Its largest and smallest exponents
+are $L$ and zero.
+
+Define
+\[
+ z_v^*=\begin{cases}
+         z_{x+1,y+1}&r\le d-2,\\
+         d-x-1&r=d-1,d,
+       \end{cases}
+ \qquad \Delta_v=z_v-z_v^*,\qquad
+ C_v=(x+1)(\Delta_v)_++(y+1)(-\Delta_v)_+ ,
+\]
+where \(a_+=\max(a,0)\).
+The key identity up to a uniform error is
+\begin{equation}\label{eq:sqf-cost}
+                       W-2L=\sum_v C_v+O(d^2).
+\end{equation}
+Indeed for $r<d$ one has $B_v=(r+1)z_v^*+\epsilon$ with $0\le\epsilon<1$.
+Thus \(w_v=z_v+(r+1)(-\Delta_v)_++O(1)\), including the top
+row where \(\Delta_v\ge0\). Also \(u_{x+1}(S_{x,0})=x z_{x,0}+O(1)\).
+Shifting a diagonal sum by one site gives
+\[
+ \sum_v z_v+\sum_{x=1}^{d-1}x z_{x,0}
+    =\sum_v(x+1)\Delta_v+
+       \sum_{r\in\{d-1,d\}}\sum_{x=0}^{r-1}(x+1)(d-x-1).
+\]
+Each of the two outer rows contributes \(L\). Since \(r+1-(x+1)=y+1\),
+the result follows.
+
+\subsection{Counting and concentration}
+
+Let \(M=d(d+1)/2\), the number of sites. By \eqref{eq:sqf-cost},
+the total mass of any set of arrays for the weights
+\(\exp(s(W-2L))\) is within factors \(\exp(\pm C d^2)\) of its mass
+for the weights \(\exp(-\sum_v C_v/b)\). For \(ds<-1\) this uses
+\(s=-1/b\). For \(ds\ge-1\) we additionally use \(T=1\),
+\(|s+1/b|\le(H+1)/d\) and \(0\le W-2L\le L\).
+
+For \(\alpha=1,1/2\), expose the rows from top to bottom. Given all
+older rows and ignoring restrictions at one site \(v\), summing
+the two geometric tails about \(rz_v^*\) gives
+\begin{equation}\label{eq:sqf-one}
+ \sum_{S_v\in\mathbb Z} e^{-\alpha C_v/b}
+    \le 2+\frac{br}{\alpha}
+              \left(\frac1{x+1}+\frac1{y+1}\right)
+    \le C b\frac{r^2}{(x+1)(y+1)} .
+\end{equation}
+For the upper bound on the full sum, first bound the sum over
+all descendants of each successive row uniformly in the older rows.
+This backward induction also permits additional restrictions at
+specified sites. The product of the last rational factors in row \(r\) is
+\(r^{2r}/(r!)^2\le e^{2r}\). Hence
+\begin{equation}\label{eq:sqf-partition}
+       b^M e^{-C d^2}\le
+       \sum_{\text{arrays}}\exp\left(-\frac{\alpha}{b}\sum_v C_v\right)
+       \le b^M e^{C d^2}.
+\end{equation}
+For the lower bound use the targets \(f_{x,y}=(d-x+y)/2\).
+When \(r\ge100T\), take independently any grid value \(z_v\)
+within \(1/(20T)\) of \(f_v\). Otherwise take
+\(S_v=\lfloor r f_v\rfloor\), giving error at most \(1/(2r)\)
+in \(z_v\). The top interval holds, since \(f_v\) is its
+normalized midpoint there. For \(r\ge4\) the adjacent gaps are
+at least \(1/4\), which suffices. For \(1\le r\le3\) all values on
+the incident edges to parents are deterministic. The parent targets
+are \(f_v\pm1/2\). Since
+\(u_{r+1}(\lfloor(r+1)a\rfloor)=\lceil ra\rceil\)
+for \(a\in\frac12\mathbb Z\), the half-open constraint holds.
+
+There are at least \(c r/T\) choices at every site, so their product is
+at least \(b^M e^{-C d^2}\) by \(\sum_r r\log(d/r)=O(d^2)\).
+The targets coincide along northeast diagonals, and at \(r=d-1\)
+the target equals \(z_v^*\). Thus \(C_v=O(r/T+1)\) except on
+the top row, where it is \(O(d)\). Hence
+\(\sum_v C_v/b=O(d^2)\), proving the lower bound.
+
+Fix \(\eta=10^{-5}\). Choose \(\delta>0\) sufficiently small and
+\(M_0>0\) sufficiently large, depending only on \(H\).
+Except on an event of probability at most \(e^{-c d^2}\) we have
+both assertions below.
+\begin{itemize}
+\item At most \(\eta d^2\) edges have a normalized gap less
+than \(\delta/T\). Call these edges small.
+\item At most \(\eta d^2\) sites with \(x,y\ge d/6\) have
+\(|\Delta_v|>M_0/T\).
+\end{itemize}
+For the first assertion prescribe \(m=\lceil\eta d^2/2\rceil\) sites
+having at least one small edge to a parent. Given older rows, each
+such site has at most \(2(\delta b+2)\le4\delta b\) possible labels
+for \(b\) sufficiently large. In \eqref{eq:sqf-one} replace its sum
+by this bound. Each site has at most two edges to parents, so
+allowing \(2^M\) choices of prescribed sites and using
+\eqref{eq:sqf-partition} bounds the exceptional probability by
+\(e^{C d^2}\delta^m\). For the second assertion each offending site
+costs \(C_v/b\ge M_0/6\). Use half the exponent for this penalty
+and \eqref{eq:sqf-partition} with \(\alpha=1/2\) for the remaining
+sum. The probability is at most \(\exp(C d^2-M_0\eta d^2/12)\).
+
+\subsection{Many useful squares}
+
+Take a fixed integer \(K\ge2\) with
+\(\delta K/2\ge M_0+8\), and put \(R=K+1\). Consider square
+centers with both coordinates between \(d/5\) and \(d/4\).
+Within a square \(Q=[-K,K]^2\) and its border use coordinates
+relative to its center. For all sufficiently large \(d\) these
+sites are interior with \(d/3\le r\le 2d/3\).
+Write \(z_0=z_{0,0}\) and put
+\[
+ U=\min(z_{-R,0},z_{0,R}),\qquad V=\max(z_{R,1},z_{-1,-R}).
+\]
+Call the square useful in a given array when
+\begin{equation}\label{eq:sqf-good}
+ \max(|z_{1,1}-z_0|,|z_{-1,-1}-z_0|)\le M_0/T,
+ \qquad U-z_0\ge8/T,\qquad z_0-V\ge8/T .
+\end{equation}
+This event may depend on the interior.
+
+Except on the preceding exceptional event, at least \(c_0d^2\)
+centers are useful, with \(c_0>0\) absolute. Indeed among at least
+\(d^2/500\) candidate centers the first inequality fails at most
+\(2\eta d^2\) times. Consider the two runs from \((0,0)\)
+to \((-R,0)\) and \((0,R)\), and the two runs from \((1,1)\)
+to \((R,1)\) and from \((-1,-1)\) to \((-1,-R)\).
+For a run type of length \(l\), a fixed edge occurs in at most
+\(l\) translates. Hence at most \(8\eta d^2\) centers have any
+of the four runs with more than half of its edges small. At the
+other centers satisfying the first inequality of \eqref{eq:sqf-good},
+summing along these runs of length at least \(K\) proves both
+remaining inequalities.
+
+\subsection{Changing one square}
+
+Condition on a fixed exterior of a square \(Q\) with at least one
+admissible filling. Subdivide its useful fillings into bins according
+to the unique integer \(j\) with
+\(z_0\in[(j-1/2)/T,(j+1/2)/T)\), and put \(m=j/T\).
+Use two disjoint sets within the square,
+\[
+ A_+=[-K,0]\times[0,K],\qquad
+ A_-=([1,K]\times[-K,1])\cup([-1,K]\times[-K,-1]).
+\]
+The first set is closed within \(Q\) toward the larger neighbors
+in the grid order. The second is closed toward the smaller ones.
+At each site of \(A_\pm\) other than the center choose independently
+a uniform grid value \(t_v\in r^{-1}\mathbb Z\) in
+\[
+          m+\frac1T\left(\pm1+\frac{y-x}{4R}
+                                         +[0,1/(8R)]\right).
+\]
+Within each of the two sets these values satisfy
+\eqref{eq:sqf-grid}, since their gaps are at least \(1/(8RT)\ge1/r\)
+for \(b\) sufficiently large. Starting from a useful filling in bin
+\(j\), replace \(z_v\) by \(\max(z_v,t_v)\) on \(A_+\) except at
+the center and by \(\min(z_v,t_v)\) on \(A_-\).
+Replace the center by an independent uniform grid value in
+\begin{equation}\label{eq:sqf-center}
+                     [m-1/(4T),m+1/(4T)] .
+\end{equation}
+All other sites are unchanged. Each random choice has at least
+\(c_K b\) options for \(b\) sufficiently large.
+
+The output is admissible. Maxima and minima preserve inner edges.
+Other edges within \(Q\) can only be relaxed, apart from the center
+which we check separately. Every exterior larger neighbor of \(A_+\)
+is at least \(U\), and every exterior smaller neighbor of \(A_-\)
+is at most \(V\), because the respective boundary sets lie on $x=-R$, $y=R$
+and on $x=R$, $y=-R$, with the corresponding coordinate ranges
+inherited from $A_+$ and $A_-$. Thus
+\eqref{eq:sqf-good} gives the boundary constraints. At the center
+the larger neighbors are raised to at least \(m+1/T\), and the
+smaller ones are lowered to at most \(m+(-1+1/(8R))/T\).
+This allows every value in \eqref{eq:sqf-center}.
+
+All changes in normalized labels are \(O_{M_0}(1/T)\).
+In fact sites in \(A_+\) were at least \(z_0\), while those
+in \(A_-\) were at most \(\max(z_{1,1},z_{-1,-1})\).
+Therefore each changed integer label moves by \(O_{M_0}(b)\).
+The input and output weights are within a constant factor of
+each other, since \(b|s|\le H\) and only \(O_K(1)\) summands
+of \eqref{eq:sqf-w} change, each by \(O_{M_0}(b)\) because
+\(u_r\) is \(1\)-Lipschitz on the integers.
+
+Let \(\mathcal G_j\) require the preceding four neighbor bounds,
+both diagonal sites \((-1,-1),(1,1)\) at most
+\(m+(-1+1/(8R))/T\), and the center in \eqref{eq:sqf-center}.
+These events are disjoint by the center intervals. All outputs
+from bin \(j\) belong to \(\mathcal G_j\). Uniformly over exteriors,
+\begin{equation}\label{eq:sqf-mass}
+ \mathbb P\left(\bigcup_j\mathcal G_j\mid Q^c\right)
+             \ge c\,\mathbb P(Q\text{ useful}\mid Q^c).
+\end{equation}
+Indeed, send the conditional mass of each useful input to the
+outputs by the random procedure. For a specified output and
+a specified subset of \(l\) changed sites, including the center
+whether or not it changed, there are at most \((Cb)^l\) possible
+inputs by the displacement bound. From any one of these the
+probability of that output with that subset is at most
+\((c_K b)^{-l}\), since every changed value must equal the
+corresponding random choice. The output determines \(j\).
+Summing over at most \(2^{(2K+1)^2}\) subsets, and using the weight
+ratio bound, shows that the incoming mass at each output is at
+most a fixed multiple of its conditional mass. This proves
+\eqref{eq:sqf-mass}.
+
+Condition now on \(\mathcal G_j\) and all values other than
+the center \(S=S_{0,0}\), whose row number is \(r\).
+Every grid value in \eqref{eq:sqf-center} is admissible,
+and the only terms depending on \(S\) give exactly
+\begin{equation}\label{eq:sqf-linear}
+ w_{0,0}+w_{-1,-1}
+    =\lfloor S/r\rfloor+u_r(S)-1-S_{-1,-1}
+    =S-1-S_{-1,-1}.
+\end{equation}
+To check the branches, the first entry of the maximum in
+\eqref{eq:sqf-w} minus the second is
+\((r+1)(z_v^*-z_v)+\{z_v^*\}+\{z_v\}-1\) on these interior sites,
+using each site's own \(r\). The center exceeds both relevant
+diagonal neighbors by at least \(1/(2T)\), so the signs are forced
+for sufficiently large \(b\).
+
+It follows that the conditional law of \(S\) is proportional to
+\(e^{sS}\) on \(m'\asymp b\) consecutive integers, and therefore
+contains a fixed positive proportion of uniform measure because
+\(b|s|\le H\). On such an interval the uniform characteristic function
+has modulus at most \(1-c\min(b^2\theta^2,1)\) for
+\(|\theta|\le\pi\). Indeed for \(|\theta|\ge4\pi/m'\) use the
+geometric sum bound \(\pi/(m'|\theta|)\le1/4\). For smaller
+angles write \(1-|\phi|^2=\mathbb E(1-\cos(\theta(X-X')))\)
+for independent uniform \(X,X'\) and restrict to separations in
+\([m'/16,m'/8]\). This event has probability bounded below
+for \(m'\) large, and gives a lower bound \(c(m')^2\theta^2\).
+Consequently \eqref{eq:sqf-mass}, \eqref{eq:sqf-linear} and the
+triangle inequality yield
+\begin{equation}\label{eq:sqf-local}
+ |\mathbb E(e^{i\theta W}\mid Q^c)|
+       \le1-c\min(b^2\theta^2,1)\,\mathbb P(Q\text{ useful}\mid Q^c).
+\end{equation}
+
+\subsection{Combining squares}
+
+Within the candidate rectangle lay down disjoint larger boxes of
+fixed side \(M_1\), with two-site gaps between boxes. Ignore centers
+within \(K+2\) sites of a box boundary as well as all uncovered sites.
+By taking \(M_1\) sufficiently large depending on \(K,c_0\), then
+\(d\) large, fewer than \(c_0d^2/2\) candidate centers are lost.
+Put \(X_a=1\) if box \(a\) contains a remaining useful center and
+\(X_a=0\) otherwise. Our counting estimate shows that
+\[
+                  \mathbb P\left(\sum_a X_a<c_1d^2\right)
+                                  \le e^{-c d^2}
+\]
+for \(c_1=c_0/(2M_1^2)\).
+
+Condition on the sites outside the larger boxes, denoting the
+resulting information by \(\mathcal F\). By \eqref{eq:sqf-grid}
+and \eqref{eq:sqf-w} the boxes are conditionally independent
+and \(W=W_{\rm out}+\sum_a W_a\) where \(W_a\) depends only on
+its box and the fixed exterior. Let \(p_a=\mathbb E(X_a\mid\mathcal F)\).
+For each remaining center in box \(a\), condition further on the
+sites outside its small square and use \eqref{eq:sqf-local}.
+Since $W-W_a$ is then fixed, the tower property and the triangle inequality give
+\[
+ |\mathbb E(e^{i\theta W_a}\mid\mathcal F)|
+  \le 1-c\min(b^2\theta^2,1)\,
+            \mathbb P(\text{this center useful}\mid\mathcal F).
+\]
+Some eligible center, if any exist, has conditional probability
+at least \(p_a/M_1^2\) by a union bound. Thus with
+\(\rho=c\min(b^2\theta^2,1)/M_1^2\), conditional independence
+and Jensen's inequality yield
+\[
+ |\mathbb E e^{i\theta W}|
+   \le\mathbb E\exp\left(-\rho\sum_a p_a\right)
+   \le\mathbb E\exp\left(-\rho\sum_a X_a\right)
+   \le e^{-c_1d^2\rho}+e^{-c d^2}.
+\]
+This proves \eqref{eq:sqf-array}. Since \(db\asymp_H n/(|s|+1/n)\)
+and the index is \(W-2L\), Theorem~\ref{th:sokal-array-Fourier}
+follows.
+
+
+
+\section{An analytic estimate above the central range}
+\label{sec:sokal-high}
+We use \(P=P_{n-1}=J_n/n^n\), \(N=\binom n2\), \(L=\binom n3\).
+For complex \(s\) define
+\[
+ Q(X;s)=F_n(e^{-(n-1)s/2}X,e^s)
+       =\sum_{j=0}^n\binom nj e^{-s j(n-j)/2}X^j,\qquad
+ D(s)=\frac{(-1)^N}{n^n}\operatorname{disc}_X Q .
+\]
+Since \(3L+N=n(n-1)^2/2\), scaling the discriminant gives
+\begin{equation}\label{eq:soch-D}
+        D(s)=(1-e^{-s})^N e^{-Ls}P(e^s).
+\end{equation}
+
+\begin{lemma}\label{prop:soch-D}
+As \(n\to\infty\), uniformly for complex \(s\) with
+\(0<a=\operatorname{Re}s\le 2\), \(na\to\infty\), one has
+\[
+ \log|D(s)|\le o(n^2).
+\]
+If in addition \(|\operatorname{Im}s|\le a\), then \(D(s)\ne0\)
+for all sufficiently large indices and
+\(\bigl|\log|D(s)|\bigr|=o(n^2)\).
+\end{lemma}
+
+\begin{proof}
+Write \(T=na\). The sum of the absolute coefficients of \(Q\)
+is bounded by \(2(1+e^{-T/4})^n\), by splitting the sum at \(n/2\).
+The same bound holds for \(Q'/n\), so Hadamard's inequality for
+the Sylvester matrix of \(Q,Q'/n\) proves the first assertion.
+
+For the second, write \(Q(X)=B(X)+X^n B(1/X)\), taking in \(B\)
+the terms below \(n/2\) and half the middle term if \(n\) is even.
+We show that on the closed disk \(|X|\le2\),
+\begin{equation}\label{eq:soch-B}
+        B(X)\ne0,\qquad
+        \bigl|\log|B(X)|\bigr|=o(n),\qquad
+        |B'(X)/B(X)|=o(n).
+\end{equation}
+The point of the truncation is that the small parameter will be
+\(O((1+T)e^{-T/4})\) even if \(n e^{-T/2}\) is large.
+
+Use the formal logarithm at \(X=0\) of the full polynomial \(Q\).
+Set \(v=e^{-(n-1)s/2}\), and for \(i,j\in\{1,\ldots,n\}\) let
+\(f_{ij}=-1\) if \(i=j\) and \(f_{ij}=e^s-1\) otherwise.
+Then
+\[
+ Q(X)=\sum_{k\ge0}\frac{(vX)^k}{k!}
+     \sum_{i_1,\ldots,i_k=1}^n
+        \prod_{1\le h<l\le k}(1+f_{i_h i_l}).
+\]
+Repeated indices contribute zero. Expanding the product and
+decomposing each graph into connected components gives
+\[
+ [X^k]\log Q(X)=\frac{v^k}{k!}
+     \sum_{i_1,\ldots,i_k=1}^n
+     \sum_{G\ {\rm connected\ on}\ [k]}
+                \prod_{hl\in E(G)} f_{i_h i_l}.
+\]
+For fixed indices order the edges of the complete graph once and for
+all. We use the tree partition argument (see e.g. \cite{PY}).
+Group the connected graphs by their greedy minimum spanning tree.
+For each tree \(H\), the graphs in its group are exactly \(H\)
+with any subset of those extra edges whose order is later than
+every edge on the path joining their endpoints in \(H\).
+Indeed these and only these extra edges are rejected by the greedy
+algorithm with tree \(H\). Summing first over this subset gives
+a factor \(1+f\) per optional edge, of modulus at most \(e^a\).
+Thus the absolute value of the inner connected sum is at most
+\[
+       e^{a\binom k2}\sum_{H\ {\rm tree\ on}\ [k]}
+                         \prod_{hl\in E(H)}|f_{i_h i_l}|.
+\]
+For any fixed tree, summing the labels from leaves to root gives
+\(n(1+(n-1)|e^s-1|)^{k-1}\). In the sector this is at most
+\(n(1+C T)^{k-1}\). Using the tree count \(k^{k-2}\)
+and \(k!\ge(k/e)^k\), for \(1\le k\le n/2\) we get
+\[
+ |[X^k]\log Q(X)|\le n\bigl(C(1+T)e^{-T/4}\bigr)^k.
+\]
+Here \(|v|^k e^{a\binom k2}=e^{-a k(n-k)/2}\), and the case \(k=1\)
+is immediate.
+
+Let \(b\) be the Taylor polynomial of this formal logarithm through
+degree \(\lfloor n/2\rfloor\). Then \(\sup_{|X|\le4}|b|=o(n)\),
+and \(\exp b\) agrees with \(Q\) through that degree. By Cauchy's
+estimate on radius four, the omitted terms of \(\exp b\) on radius
+three, including half the middle term if needed, sum in absolute
+value to at most
+\[
+                 C e^{o(n)}(3/4)^{\lfloor n/2\rfloor}.
+\]
+Consequently \(B=e^b(1+O(e^{-cn}))\) there. Another Cauchy estimate
+on the smaller disk proves \eqref{eq:soch-B}.
+
+The term \(X^n B(1/X)\) has modulus bounded by
+\(2^{-n/2}\cdot 2(1+e^{-T/4})^n\) on \(|X|\le1/2\).
+Hence \(Q\) has no zero there, and by reciprocity all its zeros
+lie in \(1/2<|X|<2\). At every such zero \(x\),
+\[
+    x Q'(x)= B(x)\left(
+       \frac{xB'(x)}{B(x)}+
+       \frac{x^{-1}B'(x^{-1})}{B(x^{-1})}-n\right).
+\]
+By \eqref{eq:soch-B} the bracket is \(-n+o(n)\), so each zero is
+simple. Multiplying over the \(n\) zeros and using
+\(\prod |x|=1\) proves \(\bigl|\log|D(s)|\bigr|=o(n^2)\).
+\end{proof}
+
+\begin{corollary}\label{cor:soch-fourier}
+For \(0<s\le1\), \(ns\to\infty\), uniformly on
+\(-\pi\le\theta\le\pi\),
+\[
+    \left|\frac{P(e^{s+i\theta})}{P(e^s)}\right|
+        \le \exp\{-c n^2\min(\theta^2/s^2,1)\}
+\]
+for an absolute \(c>0\) and all sufficiently large \(n\)
+along any such sequence.
+\end{corollary}
+
+\begin{proof}
+The disk \(|z-s|\le s/3\) lies in the sector of
+Lemma~\ref{prop:soch-D}. There the harmonic function
+\(\log|D|\) is \(o(n^2)\) in absolute value, so its second
+derivatives are \(o(n^2/s^2)\) on \(|z-s|\le s/6\), by the
+interior derivative estimates for harmonic functions.
+By reflection the first derivative in the imaginary direction
+vanishes at \(s\). Thus
+\[
+ \log|D(s+i\theta)|-\log|D(s)|
+ \le
+ \begin{cases}
+    o(n^2)\,\theta^2/s^2,&|\theta|\le s/6,\\
+    o(n^2),&|\theta|\ge s/6,
+ \end{cases}
+\]
+where the second line uses the global upper bound. By
+\eqref{eq:soch-D} the remaining contribution to the logarithm
+of the claimed ratio is
+\[
+ -\frac N2\log\left(1+
+     \frac{2e^{-s}(1-\cos\theta)}{(1-e^{-s})^2}\right)
+       \le -c' n^2\min(\theta^2/s^2,1).
+\]
+This proves the corollary.
+\end{proof}
+
+In particular one can choose a fixed $H_0$ so that this Fourier
+estimate holds uniformly for $H_0/n\le s\le1$. On this same
+range $D$ is nonzero in $|z-s|\le s/3$. Indeed if either
+conclusion failed for arbitrarily large $ns$, a sequence with
+$ns\to\infty$ would contradict the estimates just proved.
+
+
+\section{The real root flows}\label{sec:sokal-central}
+We obtain an upper bound for the variance of a tilted coefficient
+index and a one-sided estimate for the growth of gaps.
+Assume throughout that $n\ge3$.
+
+\subsection{Positions and energy}
+Use the centered zeros of \(F_n(-X,e^s)\). For \(s>0\) write
+\(X_j=\exp(-(n-1)s/2+ia_j)\), with angles increasing in
+\((-\pi,\pi)\). For \(s=-t<0\) write
+\(X_j=\exp((n-1)t/2+y_j)\), with the \(y_j\) real and increasing.
+In both cases the positions are symmetric about zero. We have
+\begin{equation}\label{eq:soc-flow}
+ \frac{da_i}{ds}=\frac12\sum_{j\ne i}\cot\frac{a_i-a_j}2,
+ \qquad
+ \frac{dy_i}{dt}=\frac12\sum_{j\ne i}\coth\frac{y_i-y_j}2.
+\end{equation}
+As long as the roots are simple, these equations follow by
+differentiating their defining equation and using
+\(\partial_s F_n=X^2\partial_X^2F_n/2\).
+
+For clarity, the reality assertions can be proved without using any
+theorem on circular zeros. Put \(u=ns\), and near zero write
+\(a_i=\sqrt{u}\,r_i(u)\), \(y_i=\sqrt{-u}\,r_i(u)\) on the respective
+sides, in both cases using increasing \(r_i\). After multiplication
+by a nonzero exponential, the equation for the scaled zeros is
+\[
+  \sum_{k=0}^n(-1)^k\binom nk
+       \exp\bigl((k-n/2)^2 u/(2n)+i(k-n/2)\sqrt u\,r\bigr)=0.
+\]
+For \(u<0\) one may reverse the labeling by symmetry. Pairing \(k\)
+and \(n-k\), expanding the exponential and using the \(n\)-th finite
+difference shows that after division by \((-i\sqrt u)^n\) the left side
+is real analytic in \(u,r\). Its value at zero is
+\(n^{-n/2}\mathrm{He}_n(\sqrt n\,r)\), where \(\mathrm{He}_n\) is
+the monic probabilists' Hermite polynomial. Hence for each fixed
+\(n\) the scaled positions are real analytic at zero, with distinct
+initial values. The circular flow increases the sum of
+\(\log(4\sin^2((a_i-a_j)/2))\) over \(i<j\), as seen below.
+This precludes any collision, including at the cut, since all
+summands are bounded above. Symmetry keeps the extreme angles inside
+\((-\pi,\pi)\).
+
+On the line \(y_{i+1}-y_i>t\) for all positive times. For \(q=e^{-t}\)
+set \(f_l(X)=F_l(-X,q)\). Then
+\(f_l(X)=f_{l-1}(X)-Xf_{l-1}(qX)\).
+If the old roots are \(\xi_1<\cdots<\xi_{l-1}\) with
+\(\xi_{j+1}>\xi_j/q>0\), the signs at the endpoints force one
+new root in each of
+\((0,\xi_1),(\xi_i/q,\xi_{i+1}),(\xi_{l-1}/q,\infty)\).
+This proves the assertion by induction from \(f_1(X)=1-X\).
+
+Use \(b_i\) for either set of positions, \(\tau=s\) or \(t\) for
+the corresponding positive time, \(w_i=db_i/d\tau\), and put
+\[
+ f(x)=\tfrac12\cot(x/2)\ \text{or}\ 
+ f(x)=\tfrac12\coth(x/2),\qquad
+ K_{ij}=-f'(b_i-b_j),\quad
+ (\mathcal L w)_i=\sum_{j\ne i}K_{ij}(w_i-w_j).
+\]
+Let \(S\) be the circular logarithmic sum above or its hyperbolic
+analogue with \(\sinh\) replacing \(\sin\). The discriminant formula
+shows that up to an affine function of \(s\),
+\begin{equation}\label{eq:soc-T}
+                  T(s)=-N\log|e^s-1|+S.
+\end{equation}
+The leading coefficient, common dilation of the zeros and the powers
+of \(e^s\) in the normalization only give affine terms, since
+\(\sum_i b_i=0\). We have
+\[
+ \frac{dS}{d\tau}=2\sum_i w_i^2,\qquad
+ w'=-\mathcal L w,\qquad
+ \frac{d^2 S}{d\tau^2}=-4 E,\qquad
+ E=\sum_{i<j}K_{ij}(w_i-w_j)^2 .
+\]
+In particular, by \(T''\ge0\),
+\begin{equation}\label{eq:soc-E}
+       0\le 4 E\le \frac{Ne^s}{(e^s-1)^2},\qquad
+       T''\le\frac{Ne^s}{(e^s-1)^2}.
+\end{equation}
+
+\subsection{Gap derivatives away from zero}
+Use gaps \(g_i=b_{i+1}-b_i\) and velocities
+\(V_i=g_i'=w_{i+1}-w_i\), including the closing gap
+\(g_n=2\pi+a_1-a_n\) in the circular case. We claim that
+\begin{equation}\label{eq:soc-OSL}
+  0\le V_i/g_i\le C/t \quad\text{on the line},\qquad
+  V_i/g_i\le 1/(2s) \quad\text{on the circle}.
+\end{equation}
+To see this, write \(V\) as a function of the gaps. On the line,
+\(V_i\) has a term \(2f(g_i)\) and remaining terms
+\(f(h+g_i)-f(h)\), one for each distance \(h\) measured
+from either endpoint in the direction away from the gap.
+Each such \(h\) is a sum of other gaps. On the circle use the
+periodic sequence of points \(a_{i+n}=a_i+2\pi\), and use
+\(f_0(x)=1/x\) on this infinite line in the same formula.
+This follows from the partial fractions of \(\tfrac12\cot(x/2)\),
+with symmetric summation of translates. At the closing gap,
+shifting one cutoff by a period changes the partial sum through
+$m$ periods by $O(1/m)$ at fixed $n$. The gap differences
+converge absolutely, since each distant term is \(O(h^{-2})\)
+for fixed \(g_i\). This formula defines \(V(g)\) also for
+arbitrary positive periodic gaps, with period length \(\sum g_i\).
+It is homogeneous of degree \(-1\), and differentiation is locally
+uniform since \(h\) and its partial derivatives grow at most linearly
+with the number of periods while \(h\) is bounded below linearly.
+
+In both cases \(J=DV\) has nonnegative off-diagonal entries,
+by convexity of the kernel on the positive half-line. On the circle
+\(Jg=-V\). On the line
+\[
+                    |(Jg)_i+V_i|\le Cg_i/t,\qquad 0<t\le1.
+\]
+Indeed the left side uses the same gap formula with kernel
+\(f(x)+xf'(x)\), which is \(O(x)\) near zero and has derivative
+bounded by \(Ce^{-x/2}\) for positive \(x\). Sum over the exterior
+distances, using \(h\ge kt\) at \(k\) gaps away.
+The line velocities \(V\) remain positive since \(V'=JV\)
+preserves the positive cone and all components start positive
+near zero. The ratio \(\eta_i=\tau V_i/g_i\) tends to \(1/2\)
+as \(\tau\downarrow0\), except that the circular closing gap gives
+limit zero. At an index attaining the positive maximum of \(\eta\),
+\[
+       \tau\eta_i'\le\eta_i+\tau\eta_i(Jg)_i/g_i-\eta_i^2.
+\]
+The right side is at most \(\eta_i(1-2\eta_i)\) on the circle
+and at most \(\eta_i(1+C-2\eta_i)\) on the line. A first crossing of $1/2+\epsilon$ in the circular case or
+$(1+C)/2+\epsilon$ on the line is therefore impossible. Letting
+$\epsilon\downarrow0$ gives \eqref{eq:soc-OSL} on the ranges used.
+For $t\ge1$ on the line, all exterior terms are negative,
+so $V_i\le2f(g_i)\le2f(1)$ and $g_i>t$ suffice.
+
+
+\subsection{A uniform complex disk at the coalescence}\label{s:coalesce}
+We show that, for an absolute $\delta_0>0$,
+\[
+       P(e^{u/n})\ne0\quad (|u|\le\delta_0),\qquad
+       |T''(s)|\le Cn^4\quad (s\in\mathbb R,\ |ns|\le\delta_0/2).
+\]
+Use the scaled positions $r_i(u)$ introduced after
+\eqref{eq:soc-flow}. The initial positions $x_i=r_i(0)$ are the
+roots of $\mathrm{He}_n(\sqrt n\, x)$, in increasing order. We have
+\begin{equation}\label{eq:hermite}
+ |x_i|\le2,\qquad x_{i+1}-x_i\ge c/n,\qquad
+ \frac1n\sum_{j\ne i}\frac1{x_i-x_j}=\frac{x_i}2 .
+\end{equation}
+The first bound follows from the symmetric tridiagonal recurrence
+with off-diagonal entries $\sqrt{k/n}$. For the second, integrate
+the equation $h''+(n^2+n/2-n^2x^2/4)h=0$ for
+$h=e^{-nx^2/4}\mathrm{He}_n(\sqrt n\,x)$ against $h$ between
+adjacent zeros and use the Dirichlet Poincar\'e inequality.
+The last identity follows from the Hermite equation at a zero.
+
+Define $b_a$ by
+$\tfrac12\cot(v/2)=1/v+\sum_{a\ge1}b_a v^{2a-1}$.
+The change of variables $u=ns$ in \eqref{eq:soc-flow} gives
+\begin{equation}\label{eq:scaled}
+ \left(u\partial_u+\tfrac12\right)r_i
+  =\frac1n\sum_{j\ne i}\left(\frac1{r_i-r_j}
+                 +\sum_{a\ge1}b_a u^a(r_i-r_j)^{2a-1}\right).
+\end{equation}
+We construct a polynomial
+\[
+      B(u,x)=x+\sum_{k=1}^{m} u^kU_k(x),
+                 \qquad m=\lfloor n/2\rfloor ,
+\]
+such that substituting $B(u,x_i)$ satisfies \eqref{eq:scaled}
+through order $m$. Each $U_k$ has degree at most $2k+1$.
+The dependence on $n$ is suppressed.
+
+For a polynomial in one or two variables use the sum of the
+absolute coefficients weighted by $8^{\rm total\ degree}$ as norm,
+denoted by $\|\cdot\|$. This norm is submultiplicative. For a
+polynomial $U(x,y)$, summation $n^{-1}\sum_{j\ne i}U(x_i,x_j)$
+is represented by a polynomial $\mathcal P U$ in $x_i$ of norm at
+most $2\|U\|$, since $\mu_a=n^{-1}\sum_j x_j^a$ satisfies
+$|\mu_a|\le2^a$. For the corresponding sum with an extra denominator
+$x_i-x_j$ use the operator $\mathcal H$ given by
+\[
+ \mathcal H(x^a y^b)=
+    \tfrac12 x^{a+b+1}
+       -\sum_{j=0}^{b-1}x^{a+b-1-j}(\mu_j-x^j/n).
+\]
+This represents the sum by \eqref{eq:hermite}. It has norm at most
+five on inputs of degree at most $n$, since the relative contribution
+from the sum is at most $(4/3+b/n)/8$.
+
+Put $\mathcal A F=\mathcal H((F(x)-F(y))/(x-y))$.
+The operator on degree at most $2k+1$, $1\le k\le m$, satisfies
+\[
+ \mathcal A x^j=\tfrac j2 x^j+R_j,\qquad
+ \|R_j\|\le \frac{j}{64}
+         \left(\frac43+\frac{j-1}{2n}\right)8^j .
+\]
+This follows by summing the preceding formula over the $j$ monomials
+in the divided difference. Hence
+$((k+1/2)I+\mathcal A)^{-1}$ has norm at most $2/k$.
+Indeed the diagonal inverse has norm at most $1/k$ and the
+remaining operator has norm less than $k/2$.
+
+At order $k$ the part linear in $U_k$ moves to the left to give
+this invertible operator. The other terms from the reciprocal in
+\eqref{eq:scaled} involve $\mathcal H$ applied to products of at
+least two earlier divided differences, of total degree at most
+$2k$. The terms with $b_a$ apply $\mathcal P$ to polynomials of
+degree at most $2k-1$. This constructs the $U_k$ inductively
+within the stated degree bound.
+
+To prove geometric bounds let $M_k=k\|U_k\|$. Each divided
+difference has norm at most $(2k+1)\|U_k\|/8\le M_k$.
+The preceding recursion therefore gives a coefficientwise majorant
+for $\sum_{k=1}^m M_k t^k$ by the solution $U(0)=0$ of
+\begin{equation}\label{eq:majorant}
+ U=\frac{10U^2}{1-U}
+        +4\sum_{a\ge1}|b_a|t^a(16+2U)^{2a-1}.
+\end{equation}
+Indeed $16$ bounds $\|x-y\|$ and $2M_k$ bounds
+$\|U_k(x)-U_k(y)\|$. The right side is analytic at $(0,0)$ with
+zero derivative in $U$ there. The implicit function theorem yields
+a convergent majorant with nonnegative coefficients independent
+of $n$. In particular $B(u,x)=x+O(|u|)$ uniformly on an absolute
+complex disk in $u$ for $|x|\le4$, also after any fixed number
+of $x$-derivatives on $|x|\le3$.
+
+
+Let $b_i^*(u)=B(u,x_i)$ in this subsection, and denote the right
+side of \eqref{eq:scaled} by $R_i(r)+A_i(r,u)$, where $R$ contains
+the reciprocal terms. On a sufficiently small fixed disk $|u|\le a_0$,
+\[
+ \left|\frac{b_i^*(u)-b_j^*(u)}{x_i-x_j}-1\right|\le 1/10 .
+\]
+The residual after substituting $b^*$ is analytic and bounded by
+$C\log(2n)$ in each coordinate there by \eqref{eq:hermite}.
+Since it vanishes to order $m+1$, its Euclidean norm is at most
+$C \sqrt n\log(2n)2^{-m}$ on $|u|\le a_0/2$.
+
+Continue the true solution from zero along any ray $u=\rho e^{i\phi}$.
+Put $e=r-b^*$ and suppose temporarily that
+$\|e\|_2\le n^{-2}$. For all large $n$ this keeps every difference
+within relative distance $1/5$ of $x_i-x_j$.
+In the Hermitian product, pairing unordered indices gives
+\[
+ \operatorname{Re}\langle e,R(r)-R(b^*)\rangle
+  =-\frac1n\sum_{i<j}|e_i-e_j|^2
+    \operatorname{Re}\frac1{(r_i-r_j)(b_i^*-b_j^*)}\le0 .
+\]
+The analytic remainder $A$ is Lipschitz in the Euclidean norm
+with constant $O(|u|)$ in this region. Indeed its Jacobian has
+both absolute row and column sums $O(|u|)$.
+After decreasing $a_0$ we obtain
+\[
+   \rho\frac d{d\rho}\|e\|_2^2\le
+       -\tfrac12\|e\|_2^2+C\sqrt n\log(2n)2^{-m}\|e\|_2 .
+\]
+Thus the barrier $n^{-2}$ cannot be reached. The solution continues
+along the ray up to $a_0/2$, by local analytic existence away from
+zero and the separation just proved. The $n$ corresponding
+exponentials are distinct for $u\ne0$, since $|\sqrt u(r_i-r_j)|<2\pi$.
+They remain roots by the identity theorem. At $u=0$ use $P(1)>0$.
+This proves the first assertion for large $n$ and hence for all
+$n$ by decreasing $\delta_0$ for the finitely many exceptions.
+
+Finally the analytic logarithm of $P(e^{u/n})/P(1)$ vanishing
+at zero has real part bounded above by $L|u|/n=O(n^2)$,
+by coefficient positivity. The Borel--Carath\'eodory inequality
+and Cauchy's estimate give the asserted bound for $T''$.
+
+\section{Velocities through the closing of the circular gap}
+\label{sec:sok-Herglotz}
+
+We need a two-sided estimate on the relative motion of adjacent
+particles. The one-sided estimate \eqref{eq:soc-OSL} suffices for
+growing gaps. We use a smoothed logarithmic derivative for
+shrinking gaps, especially the one at the cut. Fix any
+$0<\delta<H_*<\infty$ throughout this section.
+\subsection{The circular transform}
+Use rescaled time \(t=ns>0\), positions \(\theta_i(t)=a_i(t/n)\)
+and velocities \(W_i=d\theta_i/dt=w_i/n\). Thus
+\[
+      W_i=\frac1{2n}\sum_{j\ne i}
+                  \cot\frac{\theta_i-\theta_j}2 .
+\]
+For \(\delta\le t\le H_*\) we have \(\|W\|_\infty\le C_{\delta,H_*}\)
+and total variation around the circle at most \(2\pi/t\).
+Indeed by \eqref{eq:soc-OSL} the increase of \(W\) along any
+positively oriented arc between two positions is at most the
+arc length divided by \(2t\). In the remainder of the circular
+argument constants may depend on the fixed \(\delta,H_*\).
+
+For \(\zeta_j=e^{i\theta_j}\), \(|z|<1\) put
+\[
+ h_j=\frac{\zeta_j+z}{\zeta_j-z},\qquad
+ H(t,z)=\frac1n\sum_j h_j,\qquad
+ V(t,z)=\frac1n\sum_j W_j h_j,\qquad
+ \mathcal D=z\partial_z .
+\]
+The identities
+\begin{equation}\label{eq:lpf-burgers}
+ V=-\frac i4\left(H^2-1-\frac2n\mathcal D H\right),
+ \qquad
+ \partial_tH+\tfrac12H\mathcal D H=\frac1{2n}\mathcal D^2H
+\end{equation}
+follow by pairing indices. In detail,
+\((h_j-h_k)\cot((\theta_j-\theta_k)/2)=-i(h_j h_k-1)\),
+\(h_j^2-1=2\mathcal D h_j\), and
+\(\partial_t H=-i\mathcal D V\). The transform is continuous
+at \(t=0\), with \(H(0,z)=H_0(z)=(1+z)/(1-z)\).
+It has positive real part.
+
+Write $P_h(x)+i Q_h(x)=H(t,e^{-h+ix})$ for $h>0$.
+We first give a bound at the particles.
+\subsection{A pointwise density inequality}
+The following estimate controls the inverse gap even where the
+smoothed density is small. For $0<h\le1$ let $\rho=e^{-h}$. At each particle, put \(P_i=P_h(\theta_i)\)
+and \(Q_i=Q_h(\theta_i)\). Then
+\begin{equation}\label{eq:lpf-density}
+ (2W_i-Q_i)^2+\frac{1+3\sum_{j\ne i}\csc^2((\theta_i-\theta_j)/2)}{n^2}
+       \le P_i^2+C\bigl(h+1/(nh)\bigr)P_i .
+\end{equation}
+To prove it write \(c_{ij}=\cot((\theta_i-\theta_j)/2)\).
+The cotangent addition law gives
+\((c_{ij}-c_{ik})c_{jk}=1+c_{ij}c_{ik}\).
+Expanding the sum using this identity yields
+\[
+ \frac1n\sum_{j\ne i}(W_i-W_j)c_{ij}
+ =W_i^2-\tfrac14+
+            \frac{1+3\sum_{j\ne i}\csc^2((\theta_i-\theta_j)/2)}{4n^2}.
+\]
+Indeed the paired terms with three distinct indices contribute
+\(\sum_{j<k,\ j,k\ne i}(1+c_{ij}c_{ik})\) to the expansion
+of \(2n\sum_{j\ne i}W_j c_{ij}\), and the remaining terms
+contribute \(-\sum_{j\ne i}c_{ij}^2\).
+At \(z=\rho e^{i\theta_i}\), the analogous sum with
+\(\operatorname{Im}h_j\) in place of \(c_{ij}\) equals
+\(W_iQ_i-\operatorname{Im}V\), which by \eqref{eq:lpf-burgers} is
+\[
+ W_i^2-\tfrac14-\tfrac14(Q_i-2W_i)^2+
+                    \tfrac14 P_i^2+O(P_i/(nh)).
+\]
+Here we used \(|\mathcal D H|\le 2\rho\operatorname{Re}H/(1-\rho^2)\)
+by differentiating the kernels. Moreover
+\[
+ c_{ij}-\operatorname{Im}h_j
+ =c_{ij}\frac{(1-\rho)^2}{|\zeta_j-z|^2},\qquad
+ (W_i-W_j)c_{ij}\le C
+\]
+by the one-sided velocity bound along the shorter arc.
+Thus the first sum minus the second is at most
+\(C(1-\rho)P_i/(1+\rho)\). This proves \eqref{eq:lpf-density}.
+
+
+\subsection{A density scale at the cut}
+The scale depends on the time $t$. We denote it by a subscripted
+$\rho_i$ to distinguish it from the coefficients $p_j$.
+Use the angular ordering $-\pi<\theta_1<\cdots<\theta_n<\pi$.
+Fix \(0<\alpha\le 1/1024\). All constants may depend on this
+fixed exponent. Set
+\[
+ b=\sqrt{(4/t-1)_+},\qquad q=\sqrt{(t-4)_+},\quad
+ J(p)=p(p+b),\quad D(p)=pJ(p),\quad \wid(p)=npD(p).
+\]
+Let \(M_0\) be a sufficiently large constant. The lower density
+scale \(\eta\) and the smoothing height \(h\) are defined by
+\[
+ \wid(\eta)=M_0,\quad h=\frac{\sqrt{M_0}}{n\eta}
+                  =M_0^{-1/2}D(\eta),\quad
+ \rho_i=\max(\eta,P_h(\theta_i)),\qquad m_i=\min(i,n+1-i).
+\]
+In this argument \(q\) is a real time-dependent parameter.
+In particular \(c n^{-1/3}\le\eta\le C n^{-1/4}\).
+The large constant \(M_0\) is chosen after all fixed comparison
+constants and all finite iterations below. Any smallness
+requirement on \(M_0^{-1}\) is independent of \(n\).
+
+\begin{lemma}\label{lem:scale}
+Uniformly over these times and indices,
+\[
+      \rho_i\asymp\max\{\eta,q,\wid^{-1}(m_i)\}.
+\]
+Let \(d_{ij}\) and \(k_{ij}\) denote the shorter angular distance
+and cyclic index distance. Put \(p=\rho_i\), \(M=\wid(p)\).
+For a sufficiently small constant \(c>0\) we have
+\begin{align}
+ d_{ij}\le cD(p):\quad
+ & k_{ij}\lesssim n p d_{ij},\qquad
+   |W_i-W_j|\lesssim \frac{M^{2\alpha}d_{ij}}{J(p)},
+                                                        \label{eq:near}\\
+ d_{ij}>cD(p):\quad
+ & k_{ij}\lesssim n u d_{ij},\qquad
+   |W_i-W_j|\lesssim u\log(2+\wid(u)),\quad D(u)=d_{ij}. \label{eq:far}
+\end{align}
+Both adjacent gaps at \(i\), including across the cut,
+are at least \(c'/(np)\) and, for \(p\ge 2\eta\), at most
+\(C/(np)\).
+\end{lemma}
+
+\subsection{A real comparison outside the extreme particle}
+When $0<t\le4$ we have
+\begin{equation}\label{eq:support}
+     \theta_n(t)\le \theta_*(t):=\pi-2\arctan b+tb/2 .
+\end{equation}
+For $t\ge4$ use $\theta_*=\pi$, which gives the same formula
+with $b=0$. To prove \eqref{eq:support}, on the gap
+$\theta_n(t)<x<\pi$ put
+\[
+       Q(t,x)=\frac1n\sum_j\cot((x-\theta_j)/2).
+\]
+By the boundary value $H(t,e^{ix})=iQ(t,x)$ and
+\eqref{eq:lpf-burgers} on the open gap,
+$Q_t+QQ_x/2=-Q_{xx}/(2n)$. Here $Q_{xx}\ge0$.
+In fact the second derivative of $f(x)=\frac12\cot(x/2)$
+decreases on $(0,2\pi)$ since $-f'''=2K^2+4f^2K>0$, $K=-f'$.
+Pair each angle $a>0$ with $-a$ and use
+$x-a\le 2\pi-x-a$ and $f''(2\pi-y)=-f''(y)$.
+A possible angle zero gives a nonnegative term as well.
+
+The characteristic $X'=Q(t,X)/2$ starting at $X(0)=x_0\in(0,\pi)$
+stays in this gap for every finite positive time. Indeed $X=\pi$
+is a solution by symmetry and cannot be reached by uniqueness.
+Near a putative first contact at a positive time the pole at
+$\theta_n$ gives $X'\to+\infty$ while $\theta_n'$ stays bounded.
+Existence near zero follows by continuity of the coefficient
+functions on a compact arc away from the initial point mass.
+Consequently
+\[
+            \theta_n(t)<X(t)\le x_0+(t/2)\cot(x_0/2).
+\]
+For $t<4$ minimize using $\sin^2(x_0/2)=t/4$, and at $4$ use
+the endpoint directly. This proves the comparison.
+
+\subsection{An anchored bound without a global logarithm}
+Write \(p=\Re H(t,z)\), \(B=\Im H(t,z)\), \(z=e^{-y+ix}\),
+let \(Z'(v)=Z(v)H(v,Z(v))/2\), \(Z(t)=z\),
+and \(A=H(0,Z(0))\). The backward characteristic stays in
+the disk by positivity of the real part. Set
+\[
+   E=\tfrac12\int_0^t(A-H(v,Z(v)))\,dv,\qquad
+       D_*=p^2(p+\min(1,|B|)).
+\]
+For \(0\le t\le T\) there is a constant \(K(T)\) such that
+\begin{equation}\label{eq:nolog}
+ nyp\ge K(T)\quad\Longrightarrow\quad
+             |E|\le C_T(1+\log_+(D_*/y))/(np).
+\end{equation}
+Indeed put \(Y(v)=-\log|Z(v)|\). The elementary estimates
+\[
+ |\mathcal D H|\le P/\sinh Y,\qquad
+ |\mathcal D^2 H|\le C P\cosh Y/\sinh^2Y,\qquad
+            Y'=-P/2,\qquad P=\Re H(v,Z(v))
+\]
+give \(|A-H(v,Z(v))|\le C/(n\sinh Y(v))\) by \eqref{eq:lpf-burgers} and integration.
+Hence \(P\asymp p\), \(Y(v)\asymp y+(t-v)p\), and
+\[
+ |E|\le \frac C{np}\log(1+Tp/y),\qquad
+ |E|\le\frac Cn\int_0^t (t-v)
+               |\mathcal D^2H(v,Z(v))|\,dv.
+\]
+The former proves the desired bound if \(p\ge 1/8\) or \(y\ge1\).
+
+We prove the estimate for \(nyp\ge S\) assuming it with the
+same constant \(C_T\) for \(nyp\ge 2S\), for \(S\ge K(T)\).
+This suffices by descending induction since \(yp\le C\) on
+\(y\le1\). Fix a large absolute constant \(C_1\).
+The piece \(Y(v)\le C_1\max(y,D_*)\) in the last integral costs
+at most \(C(1+\log_+(D_*/y))/(np)\) by the elementary derivative bound.
+On the remaining piece work in log-coordinate disks of radius
+\(cY(v)\) about \(Z(v)\), with fixed small \(c\). The values
+of \(\Re H\) are comparable to \(p\) there and the changes
+of \(H\) are \(O(p)\) by the elementary first derivative bound.
+Thus \(D_*'\le C D_*\) there and \(nY_{\mathrm{new}} P_{\mathrm{new}}\ge2S\), where the latter subscripts and primes denote
+nearby values in the disk, if \(C_1\) is large enough.
+The inductive hypothesis bounds the corresponding anchored errors by
+\(C C_T/(np)\). The characteristic anchor \(A'\) throughout
+the disk differs from \(A\) by \(O(p)\), and
+\(|H(v,z')-A'|\le C/(nY(v))\).
+
+Let \(\phi_v(\zeta)=v\zeta/2+\log((\zeta-1)/(\zeta+1))\).
+We have \(\phi_v(A')=\log z'+E'\), with continuous local logarithms.
+All anchors on this disk have real part less than \(1/2\),
+so the log term has bounded third derivative and second derivative
+bounded by \(C(p+\min(1,|B|))\) throughout their convex hull.
+Since \(\Re\phi_v(i\Im A)=0\), Taylor expansion gives
+\[
+   -Y(v)+O(C_T/(np))=\Re\phi_v(A)
+                    =(\Re A)\Re\phi'_v(A)+O(D_*).
+\]
+In particular \(|\phi'_v(A)|\ge c Y(v)/p\), by taking \(C_1\)
+large enough and then \(K(T)\gg C_T\).
+Writing \(z'=Z(v)e^\omega\), the same Taylor bound now gives
+\[
+ H(v,z')=A+\omega/\phi'_v(A)
+       +O\left(\frac{pD_*}{Y(v)}+\frac{1+C_T}{nY(v)}\right).
+\]
+This approximation holds on the full disk. The affine term has
+zero second derivative, so by Cauchy
+\[
+ |\mathcal D^2H(v,Z(v))|
+             \le C\frac{pD_*+(1+C_T)/n}{Y(v)^3}.
+\]
+The cost of the remaining piece is therefore at most
+\[
+ \frac C{np}\int_{C_1\max(y,D_*)}^\infty
+       \frac{D_*+(1+C_T)/(np)}{Y^2}\,dY
+         \le \frac C{np}\left(1+\frac{1+C_T}{K(T)}\right).
+\]
+Take \(C_T\) sufficiently large and then \(K(T)\) sufficiently
+large to close the induction. This proves \eqref{eq:nolog}.
+
+\subsection{Local inversion at positive density}
+For targets \(z=e^{-y+ix}\) with \(0<y\le1\) return to
+\(\delta\le t\le H_*\). Write \(P=\Re H(t,z)\),
+\(A=a+iB_1=H(0,Z(0))\) and \(M=\wid(P)\).
+We use
+\begin{align}
+ |H(v,Z(v))-A|&\le C/(n\sinh Y(v)),\quad
+                    |A-H(t,z)|\le C/(ny),                         \label{eq:a}\\
+ \phi_t(A)&=-y+ix+O(\log(2+M)/(nP))\pmod{2\pi i}.                  \label{eq:phi}
+\end{align}
+The first estimate was just proved. The second requires
+\(M\) and \(nyP\) above sufficiently large fixed constants.
+Indeed \(a\asymp P\) and \(Y(0)\asymp y+tP\) as above.
+If \(P\ge1\), this places \(Z(0)\) in a fixed smaller disk,
+so in all cases \(P\le C\), \(Y(0)\le C\). From the identity
+\begin{equation}\label{eq:mod}
+     B_1^2=2a\coth Y(0)-a^2-1
+\end{equation}
+we have \(|A|\le C\), and \(|A\pm1|\ge c'>0\)
+by \(Z(0)=(A-1)/(A+1)\).
+For \(h\le y\le1\) we get \(P_y\le C\) everywhere,
+since values below \(\eta\) are harmless.
+
+In fact \(|B_1|\le C(P+b)\). Only small \(P\) requires proof.
+Then expansion about \(iB_1\) gives
+\[
+ -y+\Re E=\Re\phi_t(A)
+      =a\left(t/2-2/(1+B_1^2)\right)+O(P^3).
+\]
+If \(|B_1|\) exceeds a sufficiently large constant times \(P+b\),
+the right side is at least \(cP B_1^2\).
+But \(D_*\lesssim P^2|B_1|\) by \eqref{eq:a}, so
+\eqref{eq:nolog} gives
+\[
+     \frac{|E|}{P B_1^2}
+       \le C\,\frac{\log(2+M')}{M'},\qquad
+                     M'=nP^3 |B_1|\ge M ,
+\]
+a contradiction for large \(M\).
+Thus \(D_*\lesssim D(P)\). Applying \eqref{eq:nolog} again
+proves \eqref{eq:phi}.
+
+Under the assumptions of \eqref{eq:phi}, with $P\asymp p$, we claim
+\begin{equation}\label{eq:inv}
+             |\phi_t'(A)|\ge c p(p+b).
+\end{equation}
+For $t\le4$ this follows at once from
+\[
+          \phi_t'(A)=\frac t2\frac{A^2+4/t-1}{A^2-1}
+\]
+because both distances to $\pm ib$ are at least $a$ and one is
+at least $\max(a,b)$. For $t>4$ put $q_0=\sqrt{1-4/t}$.
+If $|A-q_0|<c_0 a$ for a sufficiently small fixed $c_0$,
+then $a\asymp q_0$. Since $t$ is bounded above, $q_0$ stays a
+fixed distance from one. On the line segment from $q_0$ to $A$
+we have $|\phi_t'|\le C c_0 q_0^2$ and
+\[
+    \Re\phi_t(q_0)=2q_0/(1-q_0^2)-2\operatorname{arctanh}(q_0)
+                       \ge 4q_0^3/3.
+\]
+Thus $\Re\phi_t(A)\ge c a^3$, contradicting \eqref{eq:phi}
+since $n p^4\asymp M$ in this case and $y>0$.
+This proves \eqref{eq:inv}. In fact the distances to both roots of the
+numerator of $\phi_t'$ are at least $c p$. By factoring numerator
+and denominator we see that $\phi_t'$ differs from $\phi_t'(A)$ by
+at most half its modulus on $|A'-A|\le c_3 p$ for sufficiently
+small fixed $c_3$. Integration along a segment gives
+\begin{equation}\label{eq:lip}
+    |A'-A|\le C\frac{|\phi_t(A')-\phi_t(A)|}{p(p+b)}
+                         \qquad (|A'-A|\le c_3 p),
+\end{equation}
+using the local logarithm.
+
+The following two consequences will be used repeatedly.
+\begin{enumerate}
+\item Starting at \(P\asymp p\) with \(\wid(p)\) sufficiently
+large, on a path at heights \(C_2/(np)\le y\le1\) in a
+sufficiently small parameter neighborhood of radius \(c'D(p)\),
+\(P\) remains comparable to \(p\). Here \(C_2\) is sufficiently
+large and fixed. Indeed up to a first exit of
+\(|A'-A|\le c_3p\) and \(P/2\le P'\le 2P\),
+\eqref{eq:lip} gives
+\begin{equation}\label{eq:comp}
+ |A'-A|\lesssim
+ \frac{|x'-x|+|y'-y|+\log(2+\wid(p))/(np)}{p(p+b)} .
+\end{equation}
+The logarithm can be followed continuously along the path.
+The error divided by \(p\) is \(O(\log(2+\wid(p))/\wid(p))\)
+and the errors in \eqref{eq:a} are \(O(p/C_2)\) at both endpoints.
+Taking \(C_2,\wid(p)\) sufficiently large precludes the exit.
+\item On a path at heights between $h$ and one, starting at
+$P\le p$ with $p\ge\eta$ and staying within distance $a_0$
+of the starting point, we have
+\begin{equation}\label{eq:growth}
+                   \sup P\le C(p+D^{-1}(a_0)).
+\end{equation}
+Indeed, if the path reaches a value $p'>2p$, apply the preceding
+first-exit argument backwards from that point to a preceding point
+of value $p'/2$. Necessarily $2a_0\ge c' D(p')$.
+\end{enumerate}
+
+\subsection{A short backward characteristic}
+For \(P\asymp p\), \(\wid(p)=M\) sufficiently large and
+\(npy\ge c M^\alpha\),
+$0<y\le1/2$, we have
+\begin{equation}\label{eq:der}
+                   |\cD H(t,z)|\lesssim 1/[p(p+b)] .
+\end{equation}
+For clarity put $J=p(p+b)$. We prove by induction on the fixed
+integer $a_0\ge1$ that
+\begin{equation}\label{eq:ind}
+          |\cD H(t,z)|\le C_{a_0}
+          \left(J^{-1}+\frac p y(npy)^{-a_0}\right).
+\end{equation}
+All hypotheses here permit arbitrary fixed comparison constants and
+compact time intervals. The lower bound on \(M\) may depend on these constants and the iteration number. At heights $y\ge c'D(p)$ the elementary
+bound $P/\sinh y$ suffices. Otherwise use a disk of radius $c''y$
+about $z$. By \eqref{eq:comp} and \eqref{eq:a}, the oscillation
+is $O(y/J+1/(ny))$ there, since $\log(2+M)/(np)=o_{M\to\infty}(y)$.
+Cauchy's estimate gives \eqref{eq:ind} for $a_0=1$.
+
+For the next step take $\Delta=c_2 J$ and $t_0=t-\Delta$ with
+$c_2>0$ small and fixed, assuming $y\le c_2 D(p)$.
+Write $Y(v)=-\log |Z(v)|$. Along the short characteristic
+$t_0\le v\le t$ the real part is comparable to $p$,
+$-Y'\asymp p$ and $Y(t_0)\asymp c_2 D(p)$. Throughout it,
+\[
+ p+b(v)\asymp p+b(t),\qquad \wid_v(p)\asymp M.
+\]
+Indeed $b$ is nonincreasing and
+$|b(v)-b(t)|\le C\sqrt{\Delta}\le C\sqrt{c_2}(p+b(t))$.
+All heights can be kept below $1/3$. On the disks below, with the running density in place of $p$, the value of $\wid_v$ stays comparable to $M$, and $nPY\gtrsim M^\alpha$ still holds with adjusted fixed constants.
+Apply the inductive estimate on disks of radii $c'' Y(v)$ and
+use Cauchy. The elementary bound on $\cD H$ implies comparability
+of the real parts on these disks by integrating the derivative of
+their logarithm. We get
+\[
+ |\cD^2 H(v,Z(v))|\le C_{a_0}
+    \left(\frac1{J Y(v)}+\frac p{Y(v)^2}(npY(v))^{-a_0}\right).
+\]
+Integrating this along the characteristic with factor $1/(2n)$
+gives the oscillation bound
+\[
+ E_*=C_{a_0}\left(\frac{\log(2+M)}{npJ}+p(npy)^{-a_0-1}\right)=o_{M\to\infty}(p).
+\]
+Thus $\log Z(t_0)$ differs by $O(\Delta E_*)$ from the logarithm
+of $z_*=z\exp(-\Delta H(t,z)/2)$, with continuous lifts.
+On the joining segment in log coordinates \eqref{eq:ind}
+with $a_0=1$ gives $|\cD H|\le C/J$ with $C$ independent of $c_2$
+once $M$ is large enough. Indeed $Y\asymp c_2 pJ$ there and
+$J/(nY^2)=O(1/(c_2^2 n p^2 J))=o_{M\to\infty}(1)$.
+Consequently
+\[
+     H(t,z)=H(t_0,z\exp(-\Delta H(t,z)/2))+O(E_*).
+\]
+This holds on the entire disk of radius $c''y$ with $p,\Delta,t_0$
+fixed, by the same argument with fixed comparison constants. The
+difference is analytic there, so Cauchy's estimate bounds its
+$\cD$ derivative at the center by $O(E_*/y)$. It follows that
+\[
+      |\cD H(t,z)|\le C J^{-1}
+               +C\Delta J^{-1}|\cD H(t,z)|+C E_*/y .
+\]
+Choose $c_2$ small enough to absorb the middle term and use
+$\log(2+M)/(npy)=o_{M\to\infty}(1)$. This proves \eqref{eq:ind} with $a_0+1$.
+Choosing $a_0>1/\alpha$ proves \eqref{eq:der}, since the second term relative to $1/J$ is at most $M/(npy)^{a_0+1}$. The finite induction permits choosing $M_0$ after these lower thresholds have been fixed.
+
+\subsection{Counting by the index measured from the cut}
+We prove the first assertion of Lemma~\ref{lem:scale}. For points
+on the arc $0\le x\le\pi$ the initial characteristic value
+$A=a+iB_1$ has $B_1\ge0$ by conjugation and uniqueness of the
+characteristic. At $x=0$ the initial point $Z(0)$ is positive,
+so $P_h(0)\ge1-O(1/(nh))$. Suppose $P_h(x)=p\ge\eta$ with
+$p$ sufficiently small. From \eqref{eq:mod} and \eqref{eq:phi},
+\begin{equation}\label{eq:edgeform}
+ B_1^2=4/t-1+O\left(p^2+h/p+\log(2+\wid(p))/(np^2)\right).
+\end{equation}
+This follows by expanding the hyperbolic cotangent at
+$ta/2+h+O(\log(2+\wid(p))/(np))$ with $a\asymp p$.
+In particular $q\lesssim p$ if $t\ge4$, and
+$|B_1-b|\le Cp$ for either sign of $t-4$. For the latter, the
+error in \eqref{eq:edgeform} is $O(p(p+b))$. Divide by
+$B_1+b$ if $b\ge p$, and take square roots otherwise.
+
+Use the continuous argument in $[0,\pi]$ and put
+\[
+  \psi(a,B_1)=t B_1/2+\arg\frac{a-1+iB_1}{a+1+iB_1}.
+\]
+For small $a$ this is even in $a$ and
+$\psi(a,B_1)-\psi(0,B_1)=O(a^2 B_1)$ by smoothness and its
+constant value at $B_1=0$. Also
+$\partial_{B_1}\psi(0,B_1)=t/2-2/(1+B_1^2)$, of size
+$O(p(p+b))$ between $B_1$ and $b$ by the preceding estimates.
+Since $\psi(0,b)=\theta_*(t)$, equation \eqref{eq:phi} gives
+\begin{equation}\label{eq:edgeangle}
+        |x-\theta_*(t)|\le C D(p) .
+\end{equation}
+There is no ambiguity modulo $2\pi$ here since $x,\theta_*\in[0,\pi]$
+and the error is small. At the cut itself $B_1=0$ and $0<a<1$.
+Using $2\operatorname{arctanh} a\ge2a+2a^3/3$ in
+\eqref{eq:phi} gives
+\begin{equation}\label{eq:atpi}
+            P_h(\pi)\le C(q+\eta).
+\end{equation}
+Indeed, for $p=P_h(\pi)\ge\eta$ it gives
+$a^2\le C(q^2+h/a+\log(2+\wid(p))/(na^2))$.
+When $t\ge4$, $h=M_0^{-1/2}\eta^3$, so the error terms are $o_{M_0\to\infty}(a^2)$.
+When $t<4$, retaining the negative $(t-4)$ term gives
+$a(a^2+b^2)\le C(h+\log(2+\wid(p))/(na))=o_{M_0\to\infty}(D(a))$,
+which is impossible since $a^2+b^2\gtrsim a(a+b)$.
+
+For a particle at $\theta_i\ge0$ with $\rho_i=p$ small, first
+cross the level $p$ on the way from zero to $\theta_i$.
+At the crossing \eqref{eq:edgeangle} applies even if
+$P_h(\theta_i)<\eta$. All angles between the particle and the
+extreme particle are therefore within $C D(p)$ of this crossing,
+by \eqref{eq:support}. They have $P_h\le C p$ by \eqref{eq:growth}.
+The density inequality \eqref{eq:lpf-density} implies for each adjacent
+gap $g$ with endpoint $\theta_j$
+\begin{equation}\label{eq:gap}
+   (ng)^{-1}\lesssim \rho_j,\qquad |2W_j-Q_h(\theta_j)|\lesssim \rho_j.
+\end{equation}
+Here $h+(nh)^{-1}=O(\eta)$. Counting by these gaps gives
+$m_i\lesssim\wid(p)$ since $\wid(p)\ge M_0$.
+The opposite half follows by reflection. If $\rho_i$ is bounded
+below by a fixed positive constant the last estimate is automatic.
+Together with $q\lesssim \rho_i$, this gives one direction of the
+asserted comparison.
+
+For \(p=\rho_i\ge2\eta\) we have \(P_h(\theta_i)=p\)
+and hence \(P_y(x)\asymp p\) whenever
+\[
+ |x-\theta_i|\le cD(p),\qquad C_2/(np)\le y\le h,
+\]
+by \eqref{eq:comp}, since \(h/D(p)\le M_0^{-1/2}\).
+Use angular distance here. Put \(y_*=C_2/(np)\).
+For a sufficiently large fixed \(K_1\), \(K_1y_*\le h\).
+At distances \(v\) from \(x\) of at least \(K_1y_*\),
+the Poisson kernel at height \(y_*\) is bounded by \(C/K_1\)
+times the one at \(K_1y_*\), as follows from
+\(\sinh y/(\cosh y-\cos v)\). Thus the contribution of these
+distances to \(P_{y_*}(x)\) is smaller than the full value,
+and there is a particle within \(K_1y_*\) of \(x\).
+Applying this at \(x=\theta_i\pm 2K_1y_*\) proves the upper
+gap estimate. In addition, for \(p>C_0(q+\eta)\) and \(C_0\)
+large enough, the neighborhood cannot contain the cut, by
+\eqref{eq:atpi}. Choose \(\gtrsim D(p)/y_*\) points in its
+half facing the cut, at least \(3K_1y_*\) apart and at least
+\(2K_1y_*\) from both ends. Each gives a distinct particle
+toward the cut. Thus \(m_i\gtrsim\wid(p)\), completing the
+index comparison.
+
+\subsection{Velocity increments}
+First take any \(i,j\), put \(p=\rho_i\), \(M=\wid(p)\),
+\(d=d_{ij}\), \(u=D^{-1}(d)\). We have
+\begin{equation}\label{eq:roughvel}
+    |W_i-W_j|
+      \lesssim (p+u)\log(2+\wid(p+u)).
+\end{equation}
+Indeed for \(d\ge1\) use boundedness. Otherwise go from
+height \(h\) to \(Y=\max(h,d)\), move along the shorter arc
+and return to \(h\). By \eqref{eq:growth} the real part
+throughout is \(O(p+u)\), so integrating
+\(|\cD H|\le P_y/y\) and using \eqref{eq:gap} gives the claim,
+since \(d/h\le\wid(u)\) for \(u\ge\eta\) and
+\(d/h\le\sqrt{M_0}\le M\) otherwise.
+In the far case \(u\gtrsim p\) this gives the velocity bound
+in \eqref{eq:far}. Here \(d\ge h\) upon increasing \(M_0\).
+For \(d\le1\), use that the Poisson kernel at depth \(d\)
+is at least \(c/d\) on the intervening arc to get
+\(k_{ij}\lesssim n u d\), which is immediate for \(d>1\).
+In the near case use \eqref{eq:growth} and \eqref{eq:gap}
+on the arc to get \(k_{ij}\lesssim n p d\).
+When \(p<2\eta\), \eqref{eq:roughvel} and \(npd\gtrsim1\)
+give \eqref{eq:near}, with a constant depending on \(M_0\)
+since \(M\le16M_0\).
+
+Now suppose \(p\ge2\eta\), let \(b_1=M^\alpha/(np)\),
+\(\ell=M^\alpha b_1\), and fix an integer \(l\)
+with \((2l-2)\alpha>4\). We have
+\[
+    lb_1\le h,\qquad \ell/D(p)=M^{-1+2\alpha}.
+\]
+Indeed \(\eta/p\le(M_0/M)^{1/4}\) and
+\(l b_1/h\le l M_0^{-1/4} M^{\alpha-1/4}\).
+Use the positive kernel
+\[
+ K_{b_1}(v)=b_1^{2l-1}
+           \prod_{a=1}^l(\cosh(a b_1)-\cos v)^{-1}.
+\]
+By partial fractions this is a sum of Poisson
+kernels $\sinh(j b_1)/(\cosh(j b_1)-\cos v)$ with coefficients
+\[
+ \frac{b_1^{2l-1}}
+      {\sinh(j b_1)\prod_{k\ne j}(\cosh(k b_1)-\cosh(j b_1))}.
+\]
+For fixed $l$ they remain bounded as $b_1\to0$. Their sum is
+the integral average of $K_{b_1}$ and is bounded below by a
+positive constant, since $K_{b_1}\ge c_l/b_1$ on $|v|\le b_1$.
+Let \(\theta_j\) be in the inner quarter of the neighborhood
+of \(\theta_i\) and center the kernel at \(x=\theta_j\pm\ell\).
+By \eqref{eq:der} the sampled real parts at this center differ
+by at most \(C l b_1/J(p)=o_{M\to\infty}(p)\). Consequently
+\(\sum_a K_{b_1}(x-\theta_a)\asymp np\).
+By \eqref{eq:lpf-burgers} the transform of the velocities has
+real part \(P_yQ_y/2+O(|\cD H|/n)\). Applying the bounded
+linear combination of kernels, the weighted mean of the
+\(W_a\) differs from \(Q_{b_1}(\theta_j)/2\) by at most
+\(C(\ell+1/(np))/J(p)\), again by \eqref{eq:der}.
+
+We need control of the omitted tail relative to the local density.
+On each shell of angular distances \(v\) from the center
+with \(2^{m-1}\ell\le v<2^m\ell\), \(m\ge0\), the kernel
+is at most
+\[
+        C_l (2^m M^\alpha)^{-(2l-2)}
+\]
+times the Poisson kernel at \(b_1\), so the same bound applies
+to the fraction of the total mass there. On this shell
+\(d_{ja}\le 3\cdot 2^m\ell\), \(\rho_j\asymp p\), and
+\eqref{eq:roughvel} gives
+\[
+  |W_a-W_j|\le C p\,2^{m/2}(\log(2+M)+m),
+\]
+since \(D(vp)\ge v^2D(p)\), \(\wid(vp)\le v^4M\)
+for \(v\ge1\). Summation shows that the contribution to the
+average of \(W_a-W_j\) from angles at least \(\ell/2\) from
+the center is \(O(p/M^2)\).
+For the remaining angles the right and left targets give
+opposite one-sided comparisons with \(W_j\), up to \(O(\ell)\)
+by \eqref{eq:soc-OSL}. We deduce
+\[
+    |W_j-Q_{b_1}(\theta_j)/2|\le C\ell/J(p).
+\]
+Choose the constant \(c\) in \eqref{eq:near} small enough for
+the near arc to lie within that inner quarter, using this same
+choice for the far estimates above. Use the bound at both ends
+of a near pair, with the same
+\(b_1,\ell\), and integrate \eqref{eq:der} along the arc.
+The resulting \(C(d_{ij}+\ell)/J(p)\) suffices since
+\(\ell/d_{ij}\lesssim M^{2\alpha}\).
+This completes the proof of Lemma~\ref{lem:scale}.
+
+\subsection{Three scale bounds for the continuation}
+Set \(K=M_0\), \(M_i=\max(m_i,K,n q^4)\), \(T=n^{-3/2}\) and
+\(\cB(w)_i=\sum_{j\ne i}|w_i-w_j|/d_{ij}^2\), where
+\(w_i=nW_i\). For \(p=\rho_i\) we have \(M=\wid(p)\asymp M_i\)
+by Lemma~\ref{lem:scale}, since \(bq=0\). For \(k=k_{ij}>0\),
+\begin{align}
+       T d_{ij}^{-2}&\le C\sqrt{M_i+k}/k^2,\label{eq:nolog-weight}\\
+       T^{3/2}\cB(w)_i&\le C M_i^{-1/4+3\alpha}, \label{eq:nolog-B}\\
+       T |w_i-w_j|/d_{ij}&\le C M_i^{-1/2+2\alpha}. \label{eq:nolog-slope}
+\end{align}
+In particular the latter two exponents can use the loss \(1/200\).
+
+Indeed, for near pairs \eqref{eq:near} gives \(k\le C n p d_{ij}\),
+where \(p\le(M/n)^{1/4}\).
+For far pairs use \eqref{eq:far} and
+\(u\le d_{ij}^{1/3}\) to get \(k\le C n d_{ij}^{4/3}\).
+These prove \eqref{eq:nolog-weight}.
+In the near range \eqref{eq:near} gives the slope
+\(O(M^{2\alpha}n/J(p))\) and at most \(CM\) index steps.
+Summing reciprocal distances gives a contribution at most
+\(C M^{2\alpha} n^2\log(2+M)/(p+b)\) to \(\cB(w)_i\).
+
+In the far range use shells \(D(u)\le d_{ij}\le2D(u)\), where
+\(u\gtrsim p\). By \eqref{eq:far} each shell has at most
+\(C\wid(u)\) indices, slope at most
+\(Cn\log(2+\wid(u))/J(u)\), and contributes at most
+\(Cn^2\log(2+\wid(u))/(u+b)\) to \(\cB(w)_i\).
+For \(u\ge p\),
+\[
+   \frac{\sqrt{p(p+b)}}{u+b}\le\sqrt{p/u},\qquad
+        \frac{J(p)}{J(u)}\le p/u,\qquad
+              \wid(u)\le (u/p)^4 M .
+\]
+As \(u\) increases geometrically this gives
+\[
+ \cB(w)_i\le \frac{C n^2 M^{3\alpha}}{\sqrt{J(p)}},\qquad
+       \max_{j\ne i}\frac{|w_i-w_j|}{d_{ij}}
+           \le \frac{C n M^{2\alpha}}{J(p)} .
+\]
+Finally \(J(p)\ge\sqrt{M/n}\), giving
+\eqref{eq:nolog-B} and \eqref{eq:nolog-slope}.
+
+\section{Fourth derivatives by index localization}
+
+Take $0<\epsilon\le 1/1024$, using $\alpha=\epsilon$
+in the preceding section. Write $X\lesssim_* Y$ if $X\le C_\epsilon n^{C_0\epsilon}Y$ where
+$C_0$ is an absolute constant which can increase from line to line.
+All arguments involve a fixed number of such estimates independent
+of $\epsilon$. Earlier iterations only affected $C_\epsilon$.
+Constants in these estimates may depend on a fixed compact
+interval $\delta\le t\le H_*$ in $(0,\infty)$. We first work
+on the circle.
+\subsection{Localizing the acceleration}
+For real derivatives use original time $s=t/n$, with a dot denoting
+$d/ds$. Put $K_{ij}=\frac14\csc^2((\theta_i-\theta_j)/2)$,
+$\cL$ the Laplacian with these weights, $a=\dot w=-\cL w$,
+and $\Lambda(p)=n/[p(p+b)]$.
+Lemma~\ref{lem:scale} gives
+\begin{align}
+ \max_{j\ne i}|w_i-w_j|/d_{ij}&\lesssim_*\Lambda(\rho_i),
+ & \cB(w)_i:=\sum_{j\ne i}\frac{|w_i-w_j|}{d_{ij}^2}
+                              &\lesssim_* n^2/(\rho_i+b),       \label{eq:B}\\
+ \sum_{j\ne i}\left(\frac{|w_i-w_j|}{d_{ij}}\right)^l
+     &\lesssim_* \wid(\rho_i)\Lambda(\rho_i)^l&& (l=3,4).          \label{eq:power}
+\end{align}
+Indeed on the near arc sum the reciprocal distances using
+$d_{ij}\gtrsim k_{ij}/(n \rho_i)$ and count $O(\wid(\rho_i))$ terms.
+On a far shell $D(u)\le d_{ij}\le2D(u)$, $u\gtrsim \rho_i$,
+the count is $O(\wid(u))$, the slope is $O(\Lambda(u)\log n)$
+and the contribution to $\cB(w)_i$ is $O(n^2\log n/(u+b))$.
+For $l\ge3$, $\wid(u)\Lambda(u)^l=n^{l+1}u^{3-l}(u+b)^{1-l}$
+is decreasing, so summing shells proves the bounds.
+
+
+At the final time $t$ let $p_0=\max(\eta,q)$, and take
+$p=p_0,2p_0,4p_0,\ldots$ up to the first $p$ with $\wid(p)\ge n$.
+Use $M=\wid(p)$, $\Lambda=\Lambda(p)$, and
+\[
+         A_p=\frac{n^2\sqrt M}{p+b},\qquad
+         A_p^2=\frac{n^5p^3}{p+b},\qquad
+         \Lambda A_p^2=\frac{n^6p^2}{(p+b)^2}\le n^6 .
+\]
+Assign to $p=p_0$ the indices $m_i\le M$, and to every later $p$
+the indices $\wid(p/2)<m_i\le M$. On this set $\rho_i\asymp p$,
+and its cardinality is $O(M)$. Therefore \eqref{eq:B} and
+\eqref{eq:power} imply
+\begin{align}
+ \|a\|^2+\sum_{i\ne j} (|w_i-w_j|/d_{ij})^3 &\lesssim_* n^5,\notag\\
+ \sum_{i\ne j} (|w_i-w_j|/d_{ij})^4
+       +|\langle a,\dot{\cL}w\rangle|&\lesssim_* n^6 .        \label{eq:powers}
+\end{align}
+Here $(\dot{\cL} w)_i$ is bounded by
+$C_\epsilon n^{C_0\epsilon}\Lambda(\rho_i)\cB(w)_i$ since
+$|\dot K_{ij}|\lesssim_* \Lambda(\rho_i)K_{ij}$. For each level
+$M^2\Lambda^3=n^5p^3/(p+b)$ and $M^2\Lambda^4\le n^6$.
+
+\subsection{The energy of the acceleration}
+We prove
+\begin{equation}\label{eq:Da}
+                          \langle a,\cL a\rangle\lesssim_* n^6 .
+\end{equation}
+For each level fix a cutoff $\chi_i$ depending only on $m_i$,
+equal to one on $M/32\le m_i\le2M$, zero for $m_i<M/64$
+and $m_i>4M$, with linear interpolation. For the first level
+make it equal to one down to the cut. Thus
+$|\chi_i-\chi_j|\le C\min(1,k_{ij}/M)$ and it equals one on the
+assigned indices and their $M/64$-neighborhood, since
+$\wid(p/2)\ge M/16$. On the preceding real time interval
+\[
+             s-c_4/\Lambda\le s'\le s
+\]
+with fixed sufficiently small $c_4>0$, $\rho_i(ns')\asymp p$ on
+the support of $\chi$. Indeed $p+b(ns')\asymp p+b(t)$ since
+$t-ns'\le c_4 p(p+b)$, and $q(ns'),\eta(ns')$ are nonincreasing
+as we move backwards. Thus the index estimate gives both bounds
+away from the innermost level. On that level, if $p_0=\eta(t)$,
+then $\wid_{ns'}(p_0)\asymp M_0$ gives
+$\eta(ns')\asymp p_0$. If $p_0=q(t)>0$, then $b(t)=0$ and
+$t-ns'\le c_4 q(t)^2$ gives $q(ns')\asymp p_0$.
+In the same way $\rho_i(ns')\lesssim p$ when $m_i\le 16M$, and
+\begin{equation}\label{eq:inner}
+            \left(\sum_{m_i\le16M}|a_i|^2\right)^{1/2}
+                        \lesssim_* A_p.
+\end{equation}
+For the last inequality sum the bounds $A_{p'}^2$ at time $ns'$
+over levels $p'\le C p$. The dyadic series is dominated by the
+largest level since $p'^3/(p'+b(ns'))$ grows at least quadratically.
+
+Regarding $\chi$ as a diagonal matrix we have
+\begin{equation}\label{eq:comm}
+               \|[\cL,\chi]a\|_2\lesssim_* \Lambda A_p
+\end{equation}
+throughout this interval. We give details of the off-diagonal
+summation. For a pair with at least one endpoint in the support
+of $\chi$, Lemma~\ref{lem:scale} implies
+\begin{equation}\label{eq:kernel}
+   K_{ij}\lesssim
+    \begin{cases}
+      (np/k_{ij})^2,&k_{ij}\le M,\\
+      (n u/k_{ij})^2,&k_{ij}> M,\quad \wid_t(u)=k_{ij}.
+    \end{cases}
+\end{equation}
+For the first line use the near bound if applicable, and otherwise
+$d_{ij}\gtrsim D(p)=M/(np)$. For the second line a near pair gives
+the stronger numerator $np$, while a far pair has
+$k_{ij}\lesssim\wid_{ns'}(D_{ns'}^{-1}(d_{ij}))$. For $u\ge p$
+the scales at $ns'$ and $t$ are comparable.
+For $k_{ij}\le M$ the row and column sums after multiplying by
+$|\chi_i-\chi_j|$ are $O(\Lambda\log(2n))$ since
+$n^2p^2/M=\Lambda$. For a dyadic block of steps of size
+$K_0\ge M$ the unweighted sums are $O(\Lambda(u))$ with
+$\wid_t(u)=K_0$, by the second line of \eqref{eq:kernel}.
+These estimates and \eqref{eq:inner} prove \eqref{eq:comm} for
+input restricted to $m_j\le16M$. For $m_j>16M$ any nonzero
+output index satisfies $m_i\le4M$ and $k_{ij}\asymp m_j$.
+On a block $m_j\asymp K_0$ we have $\rho_j(ns')\asymp u$.
+The output from this block is bounded pointwise by
+$C_\epsilon n^{C_0\epsilon}\Lambda(u)n^2/(u+b)$ using
+\eqref{eq:B}. Sum the blocks and use the $O(M)$ possible
+output indices to conclude \eqref{eq:comm}.
+
+Now put $x=\chi a$. Then
+\[
+   \dot x=-\cL x+F,\qquad F=[\cL,\chi]a-\chi\dot{\cL}w,
+   \qquad \|x\|\lesssim_* A_p,\qquad \|F\|\lesssim_* \Lambda A_p .
+\]
+Writing $E_x=\langle x,\cL x\rangle$, the support condition gives
+$|\langle x,\dot{\cL}x\rangle|\lesssim_* \Lambda E_x$,
+since every edge contributing has an endpoint with $\rho_i\asymp p$.
+Consequently
+\[
+   (\|x\|^2)'+2E_x\lesssim_* \Lambda A_p^2,\qquad
+        E_x'\lesssim_*\Lambda^2 A_p^2+\Lambda E_x.
+\]
+The second estimate uses $-2\|\cL x\|^2+2\langle \cL x,F\rangle
+\le\|F\|^2$. Integrating the first gives
+$\int E_x\lesssim_* A_p^2$. Choose a point with
+$E_x\lesssim_* \Lambda A_p^2$ and integrate the second from
+that point to $s$ using the same integral estimate. This gives
+$E_x(s)\lesssim_* \Lambda A_p^2$. In particular no exponential
+of an $n^{C_0\epsilon}$ factor occurs.
+
+Every edge within $M/64$ index steps of one endpoint at its
+assigned level is covered in $E_x(s)$ at that level. For edges
+not covered at either end use $|a_i-a_j|^2\le2|a_i|^2+2|a_j|^2$.
+For a fixed assigned $i$, the sum of $K_{ij}$ over $k_{ij}>M/64$
+is $O(\Lambda\log(2n))$ by \eqref{eq:kernel}. Thus the remaining
+cost per level is $O_\epsilon(n^{C_0\epsilon}\Lambda A_p^2)$.
+Summing levels proves \eqref{eq:Da}.
+
+\subsection{Derivatives of the logarithmic interaction}
+For the logarithmic interaction $S$, the identities
+\[
+ \begin{split}
+   S'''&=8\|a\|^2-4\langle w,\dot{\cL}w\rangle,\\
+   S^{(4)}&=-16\langle a,\cL a\rangle
+       -28\langle a,\dot{\cL}w\rangle
+       -4\sum_{i<j} K''(\theta_i-\theta_j)(w_i-w_j)^4
+ \end{split}
+\]
+follow by differentiating $S''=-4\langle w,\cL w\rangle$ and
+$\dot a=-\cL a-\dot{\cL}w$. For the last coefficient use
+\[
+ \langle w,\ddot{\cL}w\rangle
+   =\sum_{i<j}K''(\theta_i-\theta_j)(w_i-w_j)^4
+                   +\langle a,\dot{\cL}w\rangle.
+\]
+Here $K(x)=\frac14\csc^2(x/2)$ and
+the double prime on $K$ is the spatial derivative.
+By \eqref{eq:powers} and \eqref{eq:Da}, $|S'''|\lesssim_* n^5$
+and $|S^{(4)}|\lesssim_* n^6$.
+
+For the line write $\tau=-s$, take derivatives in $\tau$,
+and use the analogous definitions for the hyperbolic kernel.
+On $\delta/n\le\tau\le3/4$ \eqref{eq:soc-OSL} and separation give
+\[
+ \|a\|\lesssim \sqrt n\log(2n)/\tau^2,\qquad
+ \|\dot{\cL}w\|\lesssim\sqrt n\log(2n)/\tau^3 .
+\]
+Indeed $\sum_{j\ne i}|y_i-y_j|^{-1}\le C\log(2n)/\tau$
+and $|K^{(l)}(x)|\le C_l |x|^{-2-l}$ for $l=0,1$.
+Every gap is increasing, so $\dot{\cL}$ is negative semidefinite.
+On $[\tau/2,\tau]$ the two displayed estimates remain valid.
+As above, with $E_a=\langle a,\cL a\rangle$, we have
+\[
+ (\|a\|^2)'+2E_a\lesssim n\log^2(2n)/\tau^5,\qquad
+ E_a'\le\|\dot{\cL} w\|^2\lesssim n\log^2(2n)/\tau^6.
+\]
+Averaging and integrating gives $E_a(\tau)\lesssim n\log^2(2n)/\tau^5$.
+Using $|K^{(j)}(x)|\le C e^{-|x|/2}|x|^{-2-j}$ for $j=1,2$,
+$|w_i-w_j|\lesssim |y_i-y_j|/\tau$ and $|y_i-y_j|\ge |i-j|\tau$,
+the two identities yield
+$|S'''|\lesssim n\log^2(2n)/\tau^4$ and
+$|S^{(4)}|\lesssim n\log^2(2n)/\tau^5$.
+
+
+\section{Continuation through a full square-root disk}
+\label{sec:lin}
+We prove that for fixed \(0<\delta<H_*<\infty\), some \(c>0\)
+and all sufficiently large \(n\),
+\begin{equation}\label{eq:lin-zf}
+ P(e^{s+iv})\ne0 \quad\text{in either region}\quad
+ \begin{array}{ll}
+   \delta/n\le s\le H_*/n, & |v|\le c n^{-3/2},\\
+   \delta/n\le -s\le1, & |v|\le c |s|/\sqrt n .
+ \end{array}
+\end{equation}
+In this section we fix the density exponent of
+Section~\ref{sec:sok-Herglotz} at \(1/1024\), independently of
+the arbitrarily small losses in the real derivative estimates.
+Both geometries will use the same local estimate for inverse-square
+weights. Its constant is independent of the positions.
+
+
+\subsection{An estimate on an arbitrary ordered set}
+Let $x_1<\cdots<x_m$ be real, $d_{ij}=|x_i-x_j|$, and write
+\[
+ (Lz)_i=\sum_{j\ne i}(z_i-z_j)/d_{ij}^2,\qquad
+ B_i(z)=\sum_{j\ne i}|z_i-z_j|/d_{ij}^2 .
+\]
+For each $\varepsilon>0$, uniformly in the positions and $z\in\mathbb C^m$,
+\begin{equation}\label{eq:line-abs}
+                  \|B(z)\|_2\le C_\varepsilon m^\varepsilon\|Lz\|_2 .
+\end{equation}
+Indeed, for $i<j$ put $U_{ij}=(z_j-z_i)/d_{ij}$,
+$T_{ij}=|U_{ij}|/d_{ij}$, and for $i<j<k$ put
+$C_{ijk}=|U_{ij}-U_{jk}|/d_{ik}$. Expansion in pairs and triples gives
+\begin{equation}\label{eq:line-triple}
+ \|Lz\|_2^2=2\sum_{i<j}T_{ij}^2+2\sum_{i<j<k}C_{ijk}^2 .
+\end{equation}
+For the triple term use $d_{ik}=d_{ij}+d_{jk}$.
+If $a=d_{ij}/d_{ik}$ and $b=1-a$, then
+$aU_{ij}+bU_{jk}=bU_{ij}+aU_{jk}+(a-b)(U_{ij}-U_{jk})$.
+Dividing by $d_{ik}$ yields the useful inequality
+\[
+                 T_{ik}\le(T_{ij}+T_{jk})/4+C_{ijk},
+\]
+since $ab\le1/4$.
+
+Write $t_h=(\sum_i T_{i,i+h}^2)^{1/2}$ for $1\le h<m$.
+It suffices to treat $0<\varepsilon<1$. Fix a small $\alpha>0$ and an integer $h_0$ sufficiently large
+depending on $\alpha,\varepsilon$. For $h>h_0$, average the last
+bound over $j=i+l$ with $l\in I_h=\{l:|l-h/2|\le\alpha h\}$.
+By symmetry and the triangle inequality,
+\[
+ t_h\le\frac1{2|I_h|}\sum_{l\in I_h}t_l+
+       \left(\frac1{|I_h|}\sum_{l\in I_h}\sum_i C_{i,i+l,i+h}^2\right)^{1/2}.
+\]
+In the sum with weights $h^{-\varepsilon}$ the second terms cost
+at most $C_{\varepsilon,\alpha}\|Lz\|_2$, by Cauchy--Schwarz,
+\eqref{eq:line-triple} and $\sum_{h>h_0}h^{-2\varepsilon}/|I_h|<\infty$.
+The coefficient of any $l^{-\varepsilon}t_l$ from the first terms is at most
+\[
+ (1/2+\alpha)^\varepsilon
+ \sum_{\substack{h>h_0\\l/(1/2+\alpha)\le h\le l/(1/2-\alpha)}}
+       \frac1{2(2\alpha h-1)}
+ \le (1/2+\alpha)^\varepsilon
+ \left(\frac1{4\alpha}\log\frac{1/2+\alpha}{1/2-\alpha}
+       +O_\alpha(1/h_0)\right).
+\]
+This is strictly below one on first choosing $\alpha$ small and
+then $h_0$ large. Absorb and use \eqref{eq:line-triple} for $h\le h_0$.
+Thus $\sum_h h^{-\varepsilon}t_h\le C_\varepsilon\|Lz\|_2$.
+Since $\|B(z)\|_2\le2\sum_h t_h$, this proves \eqref{eq:line-abs}.
+
+
+\subsection{Scales at the real base point}
+
+Put \(\tau=|s|\), and set \(T_0=n^{-3/2}\) on the circle,
+\(T_0=\tau/\sqrt n\) on the line. We start at \(\tau_0=\tau-aT_0\),
+where \(0<a\le1\) is a sufficiently small constant,
+allowed to depend on the fixed real range. As \(T_0=o(\tau)\)
+we can work in a fixed enlargement of this range. Use the
+positions \(x\) and forces \(w=\mathcal W(x)\) in original time
+at \(\tau_0\). Let \(d_{ij}\) denote angular distance on the
+circle or usual distance on the line, and \(k_{ij}\) the cyclic
+or ordinary index distance. Let \(g_i\) be the forward gap to
+\(i+1\), including the closing gap on the circle. Define
+\[
+ M_i=\begin{cases}
+       \max(K,m_i,nq^4), & \text{circle at time }n\tau_0,\\
+       n, &\text{line},
+       \end{cases}
+ \quad
+ B_i(w)=\sum_{j\ne i}\frac{|w_i-w_j|}{d_{ij}^2},\quad
+ \nu=1/200 .
+\]
+Here \(m_i=\min(i,n+1-i)\), \(K\) is a sufficiently large fixed
+constant, and \(q=\sqrt{(n\tau_0-4)_+}\) on the circle.
+We need the estimates
+\begin{align}
+ T_0 d_{ij}^{-2}&\le C\sqrt{M_i+k_{ij}}/k_{ij}^2, \label{eq:lin-mesh}\\
+ T_0^{3/2} B_i(w)&\le C M_i^{-1/4+\nu},\qquad
+  T_0 |w_{i+1}-w_i|/g_i\le C M_i^{-1/2+\nu}.
+                                      \label{eq:lin-input}
+\end{align}
+On the line these follow from \(d_{ij}\ge\tau_0 k_{ij}\),
+\(|w_i-w_j|\le C d_{ij}/\tau_0\), and \(\tau\ge\delta/n\),
+using \(\log(2n)=O_\nu(n^\nu)\). On the circle they are the
+bounds \eqref{eq:nolog-weight}--\eqref{eq:nolog-slope} with
+\(K=M_0\), using \(d_{i,i+1}\le g_i\) also at the cut.
+
+Choose a complex number \(\xi\) with \(\Re\xi=1\) and
+\(|\Im\xi|\le c_1\) for a sufficiently small absolute \(c_1>0\).
+Let \(y'=\xi\mathcal W(x+y)\), \(y(0)=0\), with
+\(0\le u\le aT_0\) denoting time on this segment. Put \(e=y-\xi u w\).
+Assume provisionally that on an initial segment, at every forward
+gap,
+\begin{equation}\label{eq:lin-boot}
+          |y_{i+1}-y_i|/g_i\le b_0 M_i^{-1/16},
+\end{equation}
+where \(b_0>0\) is a small fixed constant. In particular
+\(|y_j-y_l|\le b_0 d_{jl}\) by summing along a shorter arc.
+Integrating the derivative of the force gives
+\[
+ e'=-\xi D(y)e-\xi^2 u D(y)w,\qquad
+ D_{jl}^{\rm wt}(y)=
+       \int_0^1 K_{\rm flow}(x_j-x_l+t(y_j-y_l))\,dt ,
+\]
+where \(D(y)\) is the Laplacian with the indicated symmetric
+weights, and \(K_{\rm flow}\) is \(\frac14\csc^2(x/2)\) or
+\(\frac14\operatorname{csch}^2(x/2)\).
+These weights have modulus at most \(C d_{jl}^{-2}\) by the
+pole expansions and the decay on the line.
+
+\subsection{A local equation}
+Take \(p=32\) and
+\[
+ \alpha=\tfrac14-\nu-\tfrac{3}{5p},\qquad
+ E=\sup_{j,u}\frac{|e_j(u)|}{\sqrt{T_0}\,M_j^{-\alpha}}
+\]
+on the provisional segment. For a fixed index \(i\), write
+\(M=M_i,\ R=\lceil M^{3/5}\rceil\).
+On \(I=\{j:k_{ij}\le4R\}\) we have \(M_j\asymp M\), since
+\(|M_j-M_i|\le k_{ij}\) and \(K\) is fixed large before taking \(n\) sufficiently large.
+Take \(\chi_j=1\) for \(k_{ij}\le R\), zero for \(k_{ij}\ge2R\)
+and linear in between. Use the ordinary lift of the positions
+on \(I\), cutting the circle outside this interval. On the circle
+the length of the lift is at most \(2\pi-c_0\) with \(c_0>0\), since
+there are \(O(n^{3/5})\) indices in the interval, and every
+outside gap is at least \(c'/n\) by \eqref{eq:lin-mesh}.
+Write \(d'_{jl}\) for the distances in this lift, or \(d_{jl}\)
+on the line. On \(I\) use two Laplacians \(L_I,D_I^0\) with
+respective weights
+\[
+       (d'_{jl})^{-2},\qquad
+       \int_0^1 (x_j-x_l+t(y_j-y_l))^{-2}\,dt ,
+\]
+using the lifted coordinates in the second expression.
+By summing \eqref{eq:lin-boot} inside \(I\), the difference
+of these weights is bounded by
+\(C b_0 M^{-1/16}(d'_{jl})^{-2}\).
+The difference between \(D_I^0\) and the Laplacian \(D_I\)
+restricted to pairs in \(I\) has absolute row sums at most
+\(C n\) on the circle and \(C/\tau\) on the line. On the
+circle the difference of kernels is bounded because the
+singularity at zero is removable and the lift stays away from
+the next pole, also along the perturbation by \eqref{eq:lin-boot}.
+On the line the difference is \(O(\min(1,d_{jl}^{-2}))\).
+In either case the row sum times \(T_0\) is \(O(n^{-1/2})\).
+
+For \(z=(\chi e)|_I\) the equation takes the form
+\begin{equation}\label{eq:lin-local}
+ z'=-\xi D_I^0 z+f,\qquad
+ \|f\|_\infty\le C T_0^{-1/2} M^{-1/4+\nu}(a+E) .
+\end{equation}
+Here and below constants are independent of \(a\in(0,1]\).
+We check the error in detail. The source \(u\chi D(y)w\)
+costs \(C a T_0^{-1/2}M^{-1/4+\nu}\) by \eqref{eq:lin-input}.
+Replacing the internal kernel as above costs
+\(C E T_0^{-1/2}M^{-\alpha}n^{-1/2}\).
+The commutator with \(\chi\) on internal pairs costs at most
+\[
+ C E T_0^{-1/2}M^{-\alpha}\frac{\sqrt M\log(2M)}R ,
+\]
+using \(|\chi_j-\chi_l|\le k_{jl}/R\) and \eqref{eq:lin-mesh}.
+
+For the pairs from the support of \(\chi\) to the exterior
+of \(I\) use \(k_{jl}\ge2R\). In a dyadic range
+\(H\le k_{jl}<2H\),
+\[
+   \sum_l(M_j^{-\alpha}+M_l^{-\alpha})\le C H M^{-\alpha}.
+\]
+For \(H\le M/8\) this follows from comparability of the scales.
+For larger \(H\), at most two indices have a given \(m_l\) on
+the circle. Since \(M_l\ge m_l\), summing \(l^{-\alpha}\)
+through \(O(H)\) gives the assertion. The line is immediate.
+The exterior contribution is thus at most
+\[
+ C E T_0^{-1/2} M^{-\alpha}
+                        \sum_{H\ge R\ {\rm dyadic}}\frac{\sqrt{M+H}}H
+     \le C' E T_0^{-1/2}M^{-\alpha}\frac{\sqrt M}R .
+\]
+These bounds give \eqref{eq:lin-local} since \(M\le C n\) and
+\(M^{3/(5p)}\sqrt M\log(2M)/R\) is bounded.
+
+\subsection{Two norms and continuation}
+For \(A,B\in\mathbb C\) and \(J(A)=|A|^{p-2} A\),
+\[
+ \left|(\overline{J(A)}-\overline{J(B)})(A-B)\right|
+ \le (p-1)\Re\big((\overline{J(A)}-\overline{J(B)})(A-B)\big).
+\]
+Indeed the real differential has eigenvalues
+\(|A|^{p-2},(p-1)|A|^{p-2}\), and one integrates on the segment.
+Choose \(c_1,b_0\) small enough that the weights of
+\(\xi D_I^0\), relative to those of \(L_I\), are within
+\(1/(2(p-1))\) of one. Pairing indices in the derivative
+of \(\|z\|_p^p\) shows that the internal Laplacian has nonpositive
+contribution. Thus \((d/du)\|z\|_p\le\|f\|_p\), also for the
+upper right derivative at zero norm. By \eqref{eq:lin-local},
+\[
+  |e_i|\le\|z\|_p\le C a \sqrt{T_0}\,R^{1/p}M^{-1/4+\nu}(a+E).
+\]
+Taking the supremum gives \(E\le C a(a+E)\) and hence
+\(E\le C' a^2\) by decreasing \(a\). In particular
+\[
+ \|f\|_\infty\le C a T_0^{-1/2}M^{-1/4+\nu},\qquad
+ |e_i|+|e_{i+1}|\le C a^2\sqrt{T_0}\,M^{-\alpha}.
+\]
+
+For the second norm use \eqref{eq:line-abs} with
+\(\varepsilon=1/32\) on the lifted positions. Since
+\(|I|\le C M\), we get
+\[
+ \|(D_I^0-L_I)z\|_2\le C b_0 M^{-1/32}\|L_Iz\|_2 .
+\]
+By \eqref{eq:lin-mesh} the norm of \(L_I\) is at most
+\(C\sqrt M/T_0\). The spectral theorem, using \(\Re\xi=1\), gives
+\[
+  \int_0^{aT_0}\|L_I e^{-\xi u L_I}\|\,du
+       \le C\int_0^{aT_0}\min(\sqrt M/T_0,1/u)\,du
+       \le C'\log(2M).
+\]
+Consequently variation of constants in \eqref{eq:lin-local}
+from \(z(0)=0\) gives
+\[
+ \sup_u\|L_I z\|_2
+ \le C\log(2M)
+       \left(\sqrt R\sup_u\|f\|_\infty+
+                    b_0 M^{-1/32}\sup_u\|L_I z\|_2\right).
+\]
+Fix \(b_0\) sufficiently small to absorb the second term,
+uniformly in \(M\). The pair \(i,i+1\) has lift distance
+\(g_i\), and both cutoff values are one. Thus
+\eqref{eq:line-triple} implies
+\[
+ \frac{|e_{i+1}-e_i|}{g_i^2}
+        \le C a T_0^{-1/2} M^{-1/4+\nu}\sqrt R\log(2M).
+\]
+Multiplying by the bound on the individual displacements and
+taking a square root gives
+\[
+ \frac{|e_{i+1}-e_i|}{g_i}
+    \le C a^{3/2} M^{-1/4+\nu+3/20+3/(10p)}
+                              \sqrt{\log(2M)}
+    \le C' a^{3/2} M^{-1/16}.
+\]
+The last power bound uses \(p=32\), \(\nu=1/200\).
+The linear displacement costs at most
+\(C a M^{-1/2+\nu}\) by \eqref{eq:lin-input}.
+On choosing \(a\) sufficiently small after \(b_0\), we have a
+strict improvement of \eqref{eq:lin-boot}.
+
+For fixed \(n\), all differences therefore stay a positive
+distance from the poles, the forces are bounded and continuation
+reaches \(aT_0\). Choose
+\(\xi=1+i\operatorname{sgn}(s)v/(aT_0)\) with
+\(|v|\le c_1 aT_0\).
+The defining polynomial equations hold by analytic continuation
+from the real base point. After restoring the common scaling
+and exponentiating we obtain \(n\) distinct zeros, proving
+\eqref{eq:lin-zf}.
+
+\section{Saddles at a fixed distance from the transition}
+\label{sec:sokal-edges}
+We first work on \(|s|\ge1/2\). Put
+\[
+ P_-(z)=P(z)/P(0),\qquad P_+(z)=z^L P(1/z),\qquad
+ G_\pm(z)=(1-z)^N P_\pm(z).
+\]
+Both \(G_\pm\) have constant term one. We first give the determinant
+bound needed for \(G_-\). Here \(d=n-1\), and $D_d(t_0,\ldots,t_d)$ denotes the coefficient
+determinant of the successive column pairs
+$x^j(1+t_jx)^d,x^j(1+t_{j+1}x)^d$ for $0\le j<d$,
+with powers of $x$ in increasing order. The Sylvester
+formula of \cite[Lemma 4.1]{Pos} gives
+\[
+ G_-(z)=z^{-2L}D_d(z^d,z^{d-1},\ldots,1)/P(0).
+\]
+
+\begin{lemma}\label{lem:soc-edge-global}
+For \(|z|=e^{-t}\), \(t>0\), one has
+\[
+ \log|G_-(z)|\le
+ \begin{cases} Cn\log(e/t),&t\le1,\\ Cn e^{-t/2},&t\ge1.\end{cases}
+\]
+For sufficiently small \(|z|\) there is also the uniform estimate
+\(\log G_-(z)=O(n|z|)\), with the branch at zero.
+\end{lemma}
+
+\begin{proof}
+Transpose the coefficient determinant for
+\(D_d(z^d,z^{d-1},\ldots,1)\) so the polynomials are rows.
+For \(p=2j+h\) with \(h=0,1\), put \(u=j+h=\lceil p/2\rceil\).
+The entry in column \(i\) is
+\(\binom d{i-j}z^{(d-u)(i-j)}\), zero for an out-of-range index.
+Extract \(z^{(d-u)(p-j)}\) from each row, extracting \(z^{2L}\)
+in total. Scale column \(i\) by \(z^{\psi(i)-di}\) and row \(p\)
+by its reciprocal at \(p\), with \(\psi(i)=i(i+1)/4\).
+The new exponent equals
+\[
+           \psi(i)-\psi(p)-u(i-p)
+                 =\frac{(i-p)(i-p+(-1)^p)}4 .
+\]
+These operations may be performed with a fixed fourth root of \(z\).
+
+The rows \(2u-1,2u\) have equal exponents at each column, and at
+columns \(2u-1,2u\) this exponent is zero. Normalize their
+two-by-two constant block to the identity by left multiplication.
+Indeed, with \(l=i-2u\), their binomial entries are
+\(\binom d{l+u+1},\binom d{l+u}\), proportional respectively to
+\(n-l-u-1,l+u+1\) times \(\binom n{l+u+1}\). Thus the normalized
+binomial entries are
+\(-l\binom n{l+u+1}/\binom n u\) and
+\((l+1)\binom n{l+u+1}/\binom n{u+1}\).
+The two unpaired extreme rows follow the same formula, by
+$\frac{i+1}n\binom n{i+1}=\binom{n-1}i$ and
+$\frac{2d-i}n\binom n{i-d+1}=\binom{n-1}{i-d+1}$.
+Consequently the resulting matrix, with \(r_p=p-u+1\), is
+\[
+ B_{pi}=(1+(-1)^p(i-p))
+ \frac{\binom n{i-u+1}}{\binom n{r_p}}\,
+ z^{(i-p)(i-p+(-1)^p)/4}.
+\]
+Since \(B(0)=I\) and the constant normalizing factors are independent
+of \(z\), \(\det B=G_-\).
+
+Perform a final diagonal similarity, multiplying the entry in
+position \(p,i\) by \(\sigma_i/\sigma_p\), where
+\(\sigma_0=1\) and
+\(\sigma_{k+1}/\sigma_k=(r_k+1)/(n-r_k)\).
+The binomial ratio times this multiplier is at most one.
+Indeed for \(i>p\) the intervening binomial ratios at indices
+\(k-u+1\) are bounded above by those at indices \(r_k\),
+since \(k-u+1\ge r_k\) for \(k\ge p\).
+For \(i<p\) reverse this comparison.
+The off-diagonal absolute row sums now do not exceed
+\[
+             S(t)=\sum_{k\ge1}(2k+1)e^{-t k(k+1)/4}.
+\]
+Here the second entry with exponent zero in each interior row
+has multiplier zero. We have \(S(t)=O(1/t)\) for \(t\le1\)
+by comparison with a Gaussian integral, and
+\(S(t)=O(e^{-t/2})\) for \(t\ge1\).
+Hadamard's inequality proves the displayed bounds.
+For \(S(t)<1/2\), write the final matrix as \(I+E\).
+Since \(\operatorname{tr}E=0\) and
+\(|\operatorname{tr} E^k|\le2d S(t)^k\),
+the logarithmic determinant series gives
+\(\log G_-(z)=O(n S(t)^2)=O(n|z|)\).
+\end{proof}
+
+\begin{lemma}\label{lem:soc-edge}
+Let \(t\ge1/2\), \(\rho=e^{-t}\), and choose either sign.
+For \(H(t)=\log G_\pm(e^{-t})\) and \(1\le j\le3\),
+\[
+ |H^{(j)}(t)|\le C n\rho,\qquad
+  \log|G_\pm(\rho e^{i\theta})|-\log G_\pm(\rho)
+             \le C n\rho\theta^2\qquad (|\theta|\le\pi)
+\]
+for all sufficiently large \(n\), with absolute constants.
+\end{lemma}
+
+\begin{proof}
+For the upper end use \(Q\) from \eqref{eq:soch-D}, now with
+\(z=e^{-s}\) and \(|z|=e^{-t}\). The two polynomials \(Q'/n\)
+and \(Q-XQ'/n\) are reciprocal of degree \(n-1\), and their
+resultant equals \(G_+(z)\) by evaluation at the roots of \(Q'/n\).
+The Sylvester matrix is a permutation matrix plus a perturbation
+whose absolute row sums are bounded by
+\[
+     \sum_{j=1}^{n-1}\binom nj |z|^{j(n-j)/2}
+            \le 2\bigl((1+|z|^{n/4})^n-1\bigr).
+\]
+Indeed the limiting polynomials at zero are \(X^{n-1}\) and \(1\),
+and the resultant there is one. For \(|z|\le e^{-1/4}\) this
+bound is \(O(n|z|^{n/4})=o(1)\) uniformly. The logarithmic determinant
+series therefore gives \(|\log G_+(z)|\le C n^2 |z|^{n/4}\le C n |z|\).
+This argument uses a square root of \(z\), but the resulting
+determinant is a polynomial in \(z\). For \(G_-\) we have the
+same \(C n |z|\) bound on some fixed smaller disk by
+Lemma~\ref{lem:soc-edge-global}. In either case, on a slightly
+smaller disk the required assertions follow by Cauchy's estimates
+in the variable \(t-i\theta\) and by reflection at \(\theta=0\).
+
+For \(G_-\) it remains to treat a fixed compact interval
+\(1/2\le t\le t_0\). We include the local continuation argument.
+On the line \eqref{eq:soc-flow}, expanding the squares and using
+the addition law of the hyperbolic cotangent on each triple gives
+\[
+  4\sum_i w_i^2=n(n^2-1)/3+
+       2\sum_{i<j}\operatorname{csch}^2((y_i-y_j)/2).
+\]
+Here \(w_i=dy_i/dt\). In \(H'(t)\) the constant term cancels, so
+\[
+             H'(t)=\sum_{i<j}\operatorname{csch}^2((y_i-y_j)/2).
+\]
+Indeed \((1-e^{-t})^N P(e^{-t})\) is the original discriminant
+times \(e^{2Lt}/n^n\), and centering and the leading coefficient
+give the additional factor \(e^{-(n-1)Nt}\) multiplying the
+hyperbolic product. The equality follows from
+\(2L-(n-1)N=-n(n^2-1)/6\).
+By \(y_{i+1}-y_i>t\) we have \(H'(t)=O(n e^{-t})\)
+on \(t\ge1/2\). Integration from infinity gives \(H(t)=O(n)\).
+
+For complex time \(z\) near \(t\), set
+\(Y_i(z)=y_i(z)-(i-(n+1)/2)z\). In the polydisk
+\[
+             |z-t|<1/16,\qquad
+             \max_i |Y_i-Y_i(t)|<1/16 ,
+\]
+every difference \(y_j-y_i\) for \(j>i\) has real part at least
+\((j-i)/4\). The equation for \(Y_i'\) is the sum in
+\eqref{eq:soc-flow} with the limiting signs subtracted from each
+hyperbolic cotangent. The resulting series and the absolute row
+sums of its Jacobian are bounded by absolute constants, by geometric
+summation. Picard iteration in the maximum norm thus extends the
+solution to a disk of fixed radius independent of \(n\). In that
+disk $H'$ extends by the preceding sum with bound $O(n)$.
+Integrating this extension starting at $H(t)$ and exponentiating
+gives $G_-(e^{-z})$ throughout the disk by the identity theorem,
+which also proves nonvanishing.
+Cauchy's estimates on half the disk give the derivative bounds
+and, by reflection, the claimed angular bound for small
+\(|\theta|\). Outside this small arc use the global upper bound
+of Lemma~\ref{lem:soc-edge-global} and \(H(t)=O(n)\).
+\end{proof}
+
+The bounds in Lemma~\ref{lem:soc-edge} extend to $t\ge\epsilon$
+for any fixed $\epsilon>0$, with constants depending on $\epsilon$.
+Indeed one may take the polydisk radius $\min(1,\epsilon)/16$
+and use a lower bound $\epsilon(j-i)/2$ on real parts of
+differences for $\epsilon\le1/2$. The upper-end matrix estimate holds
+on $|z|\le e^{-\epsilon/2}$ as well. In particular both
+$G_\pm(e^{-z})$ are nonzero in a disk of fixed radius around each
+such $t$. We will use this assertion also with a smaller $\epsilon$.
+
+
+\section{Uniform saddle estimates}\label{sec:saddles}
+Write $\Phi(s,\theta)=P(e^{s+i\theta})/P(e^s)$,
+$t=|s|$, $\rho=e^{-t}$, $A=n/(t+1/n)$.
+All estimates in this section are for sufficiently large $n$.
+
+\subsection{Variance and distance to an endpoint}
+We have
+\begin{align}
+ T''(s)&\asymp
+ \begin{cases} A^2,&t\le 1/2,\\ n^2\rho,&t\ge 1/2,\end{cases}
+ \label{eq:var}\\
+ k(s):=\min(T'(s),L-T'(s))&\asymp
+ \begin{cases} n A,&t\le 1/2,\\ n^2\rho,&t\ge 1/2.\end{cases}
+ \label{eq:mean}
+\end{align}
+For $t\ge\epsilon>0$ fixed away from zero, take the sign matching
+$s$ in Section~\ref{sec:sokal-edges}. Lemma~\ref{lem:soc-edge}
+and the paragraph following it give
+\begin{align}
+ k(s)&=\frac{N\rho}{1-\rho}+O_\epsilon(n\rho),\quad
+ T''(s)=\frac{N\rho}{(1-\rho)^2}+O_\epsilon(n\rho),\label{eq:edge-s}\\
+ \log|\Phi(s,\theta)|&\le
+ -\frac N2\log\left(1+
+ \frac{2\rho(1-\cos\theta)}{(1-\rho)^2}\right)
+ +C_\epsilon n\rho\theta^2\le -c_\epsilon n^2\rho\theta^2
+        \qquad (|\theta|\le\pi).
+ \label{eq:edge-F}
+\end{align}
+Indeed $-d\log P_\pm(e^{-t})/dt$ is the distance of the mean
+from the corresponding end. The estimate makes this distance
+$O_\epsilon(n^2)$, so it is the smaller distance.
+
+For $t\le1/2$, the upper bound in \eqref{eq:var} follows
+from Section~\ref{s:coalesce} for $nt\le\delta_0/2$ and from
+\eqref{eq:soc-E} otherwise. For the lower bound, combine
+Theorem~\ref{th:sokal-array-Fourier} with $H=H_0$,
+Corollary~\ref{cor:soch-fourier} and \eqref{eq:edge-F}
+with $\epsilon=\min(s_0,1/2)$. We obtain
+\begin{equation}\label{eq:full-F}
+   |\Phi(s,\theta)|\le
+      C\exp\{-c\min(A^2\theta^2,n^2)\}
+                   \qquad (t\le1/2,\ |\theta|\le\pi).
+\end{equation}
+At $\theta=B/A$ with $B$ sufficiently large and fixed, the
+right side is below $1/2$. On the other hand, centering the
+characteristic function and using $\cos z\ge 1-z^2/2$ gives
+$|\Phi(s,\theta)|\ge1-\theta^2 T''(s)/2$. This proves
+\eqref{eq:var}. Integrating from either end gives \eqref{eq:mean}.
+For example if $0\le s\le1/2$ the integral from $s$ to infinity
+is comparable with $n^2/(s+1/n)$, and the integral from minus
+infinity to $s$ is at least a constant times $n^3$.
+
+If $k(s)=o(n^3)$ then $nt\to\infty$. In that case
+\begin{equation}\label{eq:tails}
+       k(s)\sim\frac{N\rho}{1-\rho},\qquad
+       T''(s)\sim\frac{N\rho}{(1-\rho)^2}.
+\end{equation}
+It remains to check this for $t\to0$. For $s>0$, the harmonic
+estimates in Corollary~\ref{cor:soch-fourier} give
+$(d/ds)^a\log D(s)=o(n^2/s^a)$ for $a=1,2$.
+Use \eqref{eq:soch-D} to conclude. For $s<0$ the formula for
+$H'(t)$ in Lemma~\ref{lem:soc-edge} and the separation
+$y_{i+1}-y_i>t$ give $H'(t)=O(n/t^2)$.
+By \eqref{eq:soc-OSL},
+\[
+ |H''(t)|=4E\le C t^{-2}\sum_{i<j} e^{-(j-i)t/2}
+                 =O(n/t^3),
+\]
+using $x^2\csch^2(x/2)\le Ce^{-x/2}$ for $x>0$.
+These errors are lower order. This proves \eqref{eq:tails}
+and, together with \eqref{eq:var}--\eqref{eq:mean}, the variance
+assertions of Theorem~\ref{th:asym}.
+
+\subsection{Third and fourth derivatives on the real axis}
+
+For every \(0<d<1\), we have
+\begin{equation}\label{eq:third-4}
+ \frac{|T'''(s)|}{T''(s)^{3/2}}\le C_d n^{-d},\qquad
+ \frac{|T^{(4)}(s)|}{T''(s)^2}\le C_d n^{-2d},
+                     \qquad |s|\le 3/4 .
+\end{equation}
+Here \(\sqrt{T''(s)}\asymp n/(|s|+1/n)\) by \eqref{eq:var}.
+For \(|ns|\le\delta_0/2\), the disk in Section~\ref{s:coalesce} and Cauchy's
+estimate give \(|T^{(j)}(s)|\le C n^{2+j}\) for \(j=3,4\).
+For positive \(ns\ge H_0\), Lemma~\ref{prop:soch-D} gives
+\(\left|\log|D|\right|\le C n^2\) in \(|z-s|\le s/3\),
+after choosing \(H_0\) large. This follows by contradiction
+from the uniform \(o(n^2)\) bound there as \(ns\to\infty\).
+Interior harmonic estimates and the elementary logarithmic term
+give \(|T^{(j)}(s)|\le C n^2/s^j\).
+
+On the circle with $\delta_0/2\le ns\le H_0$, the bounds for
+$S$ in the section on real derivatives give
+$|S^{(j)}|\lesssim_* n^{2+j}$ for $j=3,4$. On the line for
+$\delta_0/(2n)\le t\le3/4$ the same section gives
+$|S^{(j)}|\le C n\log^2(2n)/t^{j+1}$.
+The explicit logarithmic term of \eqref{eq:soc-T} contributes
+at most $C n^2/t^j$ in either range. Dividing by the corresponding
+power of $\sqrt{T''(s)}$ and taking $\epsilon>0$ sufficiently
+small proves \eqref{eq:third-4}.
+
+\subsection{A relative Gaussian approximation}
+Let $j$ be an interior index, $s=s_j$, $\sigma=\sigma_j$,
+$k=\min(j,L-j)$. In this subsection suppose $k\ge c_* N$ for any fixed $c_*>0$.
+Give $X$ the law $\mathbb P(X=l)=p_l e^{sl}/P(e^s)$, and set
+\[
+   M(z)=\mathbb E e^{z(X-j)/\sigma},\qquad
+   F(\theta)=M(i\sigma\theta).
+\]
+The bounds \eqref{eq:var}--\eqref{eq:full-F} give uniformly
+\begin{equation}\label{eq:standard}
+ c n\le\sigma\le C n^2,\qquad
+ |F(x/\sigma)|\le C(e^{-c x^2}+e^{-c n^2})\quad (|x|\le\pi\sigma).
+\end{equation}
+Take $R=c_2\sqrt n$ with $c_2>0$ sufficiently small, depending on $c_*$.
+Then $M$ has no zeros on $|z|\le R$. Indeed this asks about
+$P(e^{s+z/\sigma})$. If $|s|\ge1/2$, the fixed-radius disks
+from Section~\ref{sec:sokal-edges} give nonvanishing up to
+radius $c_0\sigma$ for some fixed small $c_0>0$.
+Otherwise $R/\sigma=O(c_2(t+1/n)n^{-1/2})$. The disk from
+Section~\ref{s:coalesce} covers $nt\le\delta_0/2$.
+For $ns\ge 2H_0$ the disk after Corollary~\ref{cor:soch-fourier}
+applies. On what remains use \eqref{eq:lin-zf} at the real part
+of the shifted argument with $\delta=\delta_0/4$,
+$H_*=3H_0+1$. In detail, $w=z/\sigma$ satisfies
+$|w|\le C_{\delta_0}c_2 |s|/\sqrt n$ in this remaining range.
+Thus $s+\Re w$ has the sign of $s$ and comparable modulus.
+On the positive side $ns\le2H_0$ also gives
+$|\Im w|\le C_{H_0} c_2 n^{-3/2}$. Both imaginary bounds
+in \eqref{eq:lin-zf} therefore hold on choosing $c_2$ last.
+
+Let $R_*=c_0\sigma$ when $t\ge1/2$, and $R_*=R$ otherwise.
+Write $G=\log M$ with $G(0)=0$. On $|z|\le R_*$ we have
+\[
+        \operatorname{Re}G(z)\le G(\operatorname{Re}z)\le C R_*^2
+\]
+by Taylor's formula, since \eqref{eq:var} bounds the variance
+within a constant multiple of $\sigma^2$ along the real interval.
+The Borel--Carath\'eodory inequality gives $|G(z)|\le C R_*^2$
+on $|z|\le R_*/2$. For any fixed $0<d<1$ and complex $|x|\le R/(\log n)^4$,
+we claim that
+\begin{equation}\label{eq:gauss}
+   G(ix)=-x^2/2+i\alpha x^3+O_d(n^{-2d} x^4),\qquad
+          \alpha\in\mathbb R,\quad |\alpha|\le C_d n^{-d}.
+\end{equation}
+For $R_*=c_0\sigma$ this follows directly from Cauchy's
+estimate, giving $O(1/\sigma)$ and $O(1/\sigma^2)$ for the
+cubic coefficient and the fourth-order error coefficient.
+
+For $t<1/2$, choose $d<d'<1$. Apply \eqref{eq:third-4}
+at $s+u/\sigma$ for real $|u|\le R/4$. This parameter lies in
+$[-3/4,3/4]$ and the variance is comparable to $\sigma^2$
+by \eqref{eq:var}, so $|G'''(0)|\le C n^{-d'}$ and
+$|G^{(4)}(u)|\le C n^{-2d'}$. We transfer the second bound
+to a smaller complex disk. By Cauchy's estimate $|G^{(4)}(z)|\le C/R^2$
+on $|z|\le R/4$. Approximate $G^{(4)}(Ru/8)$ by its Taylor
+polynomial $A(u)$ of degree $m=\lceil 30\log n\rceil$.
+The error on $|u|\le1$ is $O(2^{-m})=O(n^{-10})$, so
+$\|A\|_{[-1,1]}\le C n^{-2d'}$.
+The Markov inequality $\|A'\|_{[-1,1]}\le m^2\|A\|_{[-1,1]}$
+iterated at zero bounds the Taylor coefficients of degree $a$
+by $m^{2a}\|A\|_{[-1,1]}/a!$. Summing costs at most $\exp(8m^2/(\log n)^4)=1+o(1)$,
+so for $|z|\le R/(\log n)^4$
+we have $|G^{(4)}(z)|\le C n^{-2d'}$.
+Integration using $G'(0)=0$, $G''(0)=1$ and the reality of
+$G'''(0)$ proves \eqref{eq:gauss}.
+
+\section{Consecutive minors near the two ends}\label{sec:snbg}
+We prove \eqref{eq:one}--\eqref{eq:size} and \eqref{eq:lin-first}
+for $0\le k\le c_*N$, where $c_*>0$ is a sufficiently small
+absolute constant. Here the approximation \eqref{eq:one} will
+hold for $r=O(n)$ with logarithmic error $O(n^{-1/2})$.
+At $k=0$ the determinants are triangular and $C_r(j)=0$ works.
+For $0<k\le c_*N$ use
+\begin{equation}\label{eq:lin-edge}
+ C_r(j)=r^3{\cal U}_j-\frac{r^4}{24}
+                   \left(\frac1{\lambda^2}-\frac1{(\lambda+k)^2}\right),
+                 \qquad \lambda=\frac{k^2}{\sigma_j^2-k}.
+\end{equation}
+
+\subsection{Matching the mean and variance}
+Let \(0<k\le c_*N\), writing \(c=c_*\), \(\sigma=\sigma_j\). Put
+\(P_*(u)=P_\pm(u)=(1-u)^{-N}\exp g(u)\) with the appropriate
+edge sign from Section~\ref{sec:sokal-edges}. Thus the coefficient
+of order \(k\) is proportional to \(p_j\), and reversing the
+sequence when needed transposes the consecutive determinant. Let \(u_0\) be the corresponding saddle, so the
+first two derivatives in \(\log u\) of \(\log P_*(u)\) at
+\(u_0\) are \(k,\sigma^2\). We have \(|g(u)|\le C n |u|\)
+on a fixed small disk. Thus \(u_0=O(c)\) by monotonicity of the
+tilted mean and evaluation at a fixed multiple of \(c\). Cauchy's
+inequality gives
+\[
+  k=\frac{N u_0}{1-u_0}(1+O(1/n)),\qquad
+  \sigma^2-k=\frac{N u_0^2}{(1-u_0)^2}(1+O(1/n)).
+\]
+In particular \(\lambda=k^2/(\sigma^2-k)=N+O(n)\) is positive.
+Set \(z_0=k/(1+k/\lambda)\) and \(l=z_0/u_0=N+O(n)\).
+For a positive constant \(A\) chosen so that \(E(z_0)=1\), write
+\[
+    P_*(z/l)=A (1-z/\lambda)^{-\lambda} E(z).
+\]
+The first two logarithmic derivatives of the two generating
+functions agree at the saddle, so \(\log E\) has a triple zero
+there. In a fixed small disk in \(z/N\), the logarithms of both
+\(P_*(z/l)\) and \((1-z/\lambda)^{-\lambda}\) differ from
+\(-N\log(1-z/N)\) by \(O(n)\). In particular \(\log A=O(n)\).
+By the maximum principle after dividing out the triple zero,
+on a disk of radius \(c_1 n^2\)
+about \(z_0\), with \(c_1>0\) fixed independently of sufficiently
+small \(c\), we have
+\[
+                  |\log E(z)|\le C |z-z_0|^3/n^5 .
+\]
+Writing \(e_h\) for the Taylor coefficients of \(E\)
+at \(z_0\), Cauchy's estimate on radii
+\(c_1 (n^5 h)^{1/3}\) for \(3\le h\le n\), and \(c_1 n^2\)
+above \(n\), gives
+\[
+ |e_h|\le
+ \begin{cases}
+   (C n^{-5/3} h^{-1/3})^h,& 3\le h\le n,\\
+   (C n^{-2})^h,& h>n .
+ \end{cases}
+\]
+For $3\le h\le5$ the stronger bounds
+\begin{equation}\label{eq:small}
+                 |e_h|\le C n^{1-2h}
+\end{equation}
+follow by Cauchy's estimate on $\log E$ at radius $c_1n^2$.
+Indeed $E-1-\log E$ vanishes to order at least six. The distinction
+matters at degrees four and five.
+
+\subsection{A tridiagonal matrix for the negative binomial series}
+In the next calculation write \(F(z)=P_*(z/l)/A\).
+Let \(f_j=(\lambda)^{\overline j}/(\lambda^j j!)\) for \(j\ge0\),
+where the superscript denotes a rising factorial, and let \(f_j=0\)
+for \(j<0\). These are the coefficients of the negative binomial
+series above. For a strictly increasing list \(0\le c_0<\cdots<c_{r-1}\) and \(r<\lambda\),
+we have
+\begin{equation}\label{eq:snb-det}
+ \begin{split}
+ D_\lambda(c)&=\det(f_{c_b-a})_{0\le a,b<r}
+    =D_\infty(c)\prod_{b=0}^{r-1}\prod_{j=b+1}^{c_b}
+                            \left(1+\frac{j-r}{\lambda}\right),\\
+ D_\infty(c)&=\det(1/(c_b-a)!)_{0\le a,b<r}
+       =\prod_{b<l}(c_l-c_b)\bigg/\prod_b c_b! .
+ \end{split}
+\end{equation}
+A negative factorial reciprocal denotes zero.
+The second equality follows from the falling factorial Vandermonde
+determinant. For the first, take out \(f_{c_b}\) from each column,
+then multiply the column by
+\((\lambda+c_b-1)^{\underline{r-1}}\), with the underline denoting
+a falling factorial. The entries become
+\[
+   \lambda^a c_b^{\underline a}
+               (\lambda+c_b-1-a)^{\underline{r-1-a}} .
+\]
+They are polynomials in \(c_b\) of degree at most \(r-1\).
+Their determinant is therefore a constant times the Vandermonde.
+In \(D_\lambda(c)/D_\infty(c)\) the remaining factor for a column
+of index \(c\) is proportional to
+\[
+       \frac{(\lambda)^{\overline c}}
+                  {\lambda^c(\lambda+c-1)^{\underline{r-1}}}.
+\]
+Increasing \(c\) by one multiplies this by
+\(1+(c+1-r)/\lambda\). Both determinants are one at \(c_b=b\),
+which proves \eqref{eq:snb-det}.
+
+Write \(K=k+r-1\), take \(K\ge1\) (the other case is trivial),
+and use the algebra \(\mathbb R[z]/(z^{K+1})\) with the symmetric
+bilinear form
+\[
+       [U,V]=[z^K](1-z/\lambda)^{-\lambda}U(z)V(z).
+\]
+This form need not be positive definite. Multiplication by \(z\)
+is self-adjoint for the form. The Gram determinant of the powers
+of degrees \(0,\ldots,a-1\), \(1\le a\le K+1\), is
+\[
+      H_a=(-1)^{\binom a2}D_\lambda(K-a+1,\ldots,K)
+\]
+by column reversal. All are nonzero by \eqref{eq:snb-det}, since
+\(K\le 2cN\) and \(K/\lambda\le3c\) for all large \(n\). Put \(H_0=1\). Thus there exist monic mutually
+orthogonal polynomials \(\pi_a\) of degree \(a\le K\) with
+\([\pi_a,\pi_a]=H_{a+1}/H_a\). Also put \(\pi_{K+1}=z^{K+1}\),
+zero in this algebra.
+
+In the basis \(\pi_a/|H_{a+1}/H_a|^{1/2}\), multiplication by
+\(z\) has a tridiagonal matrix \(J\) with
+\begin{equation}\label{eq:snbg-op}
+                    \|J\|_{2\to2}\le C K .
+\end{equation}
+Here the norm is the ordinary Euclidean norm of the coordinate
+vector. We verify the claim. By orthogonality, the monic recurrence is
+\[
+ z\pi_a=\pi_{a+1}+(A_{a+1}-A_a)\pi_a+
+         \frac{H_{a+1}H_{a-1}}{H_a^2}\pi_{a-1},
+\]
+with the last term omitted at \(a=0\), where \(-A_a\) is the
+coefficient of \(z^{a-1}\) in \(\pi_a\) and \(A_0=0\).
+For \(1\le a\le K\), Cramer's rule gives \(A_a\) as the ratio of two Gram determinants,
+the numerator having its last column replaced by the moments
+against \(z^a\). By reversal this decreases the first index
+\(K-a+1\) by one in \eqref{eq:snb-det}. Therefore
+\[
+          A_a=\frac{a(K-a+1)}{1+(K-2a+1)/\lambda},
+                    \qquad 0\le a\le K+1 .
+\]
+The endpoints follow directly from \(A_0=0\) and
+\(\pi_{K+1}=z^{K+1}\).
+In particular \(|A_{a+1}-A_a|\le C K\).
+
+For the off-diagonal entries, \eqref{eq:snb-det} gives
+\[
+       \left|\frac{H_{a+1}}{H_a}\right|
+             =\frac{a!}{(K-a)!} R_a,\qquad
+ R_a=\frac{\prod_{j=0}^{K-a-1}(1+(j-a)/\lambda)}
+           {\prod_{b=0}^{a-1}(1+(K-a-b)/\lambda)} .
+\]
+Indeed the rectangle of factors in \eqref{eq:snb-det} gains one
+row and loses one column. Consecutive \(R_a\)'s have ratio
+\(\exp(O(K/\lambda))\) because all retained factors change by
+\(1/\lambda\) in absolute value and at most two factors are added
+or deleted. Thus
+\(
+ |H_{a+1}H_{a-1}/H_a^2|\le C a(K-a+1).
+\)
+After normalization the two off-diagonal entries corresponding
+to this ratio have equal modulus, the square root of its absolute
+value. This proves \eqref{eq:snbg-op} by the row and column sums.
+
+Let \(a_j=[z^j]F(z)\). After reversing the columns, the
+determinants \(\det(a_{k+b-a})_{0\le a,b<r}\) and
+\(D_\lambda(k,\ldots,k+r-1)\) are the Gram determinants on the
+first \(r\) powers of the forms \([U,E(z)V]\) and \([U,V]\).
+Changing to the same normalized basis above in both determinants
+preserves their ratio. The second Gram matrix becomes diagonal
+with signs on its diagonal. In the first it is multiplied on the
+right by the leading \(r\)-by-\(r\) block of \(E(J)\).
+Consequently the ratio is the determinant of this block.
+
+\subsection{The leading block}
+Write \(B=J-z_0 I\). We have
+\(\|B\|\le CK\) and for \(h\ge1\), with \(\Pi_r\) the orthogonal
+coordinate projection to the first \(r\) positions,
+\[
+       \|(J-z_0 I)^h \Pi_r\|\le
+                        (C\sqrt{K(r+h)})^h .
+\]
+Indeed the diagonal entry \(A_{a+1}-A_a\) from the recurrence
+differs from \(A_1=K/(1+(K-1)/\lambda)\) by \(O(a)\), since
+the rational function \(A_x=x(K-x+1)/(1+(K-2x+1)/\lambda)\)
+has uniformly bounded second derivative on \([0,K+1]\).
+Also \(A_1-z_0=O(r)\). The off-diagonal entries have modulus
+\(O(\sqrt{K(a+1)})\). During \(h\) multiplications, only indices
+below \(r+h\) are reached, proving the bound by successive row
+and column estimates, with the global estimate if \(r+h>K\).
+
+Choose \(c\) sufficiently small that \(\|B\|<c_1n^2\).
+The Taylor series \(E(J)=I+\sum_{h\ge3} e_h B^h\) then converges
+in operator norm and agrees with multiplication by \(E\) in
+the quotient algebra, since \(J^{K+1}=0\) and the series also
+converges in a neighborhood of zero in the scalar variable.
+Write \([U]_r\) for compression to the leading \(r\) coordinates.
+In the first $r+2$ positions, within the matrix, the diagonal
+entries of $B$ have modulus $O(r)$ and the off-diagonal entries
+have modulus $O(\sqrt{Kr})$. Indeed for
+\[
+     A_a=\frac{a(K-a+1)}{1+(K-2a+1)/\lambda}
+\]
+the recurrence diagonal is $A_{a+1}-A_a$ at zero-based index $a$.
+The second derivative of the interpolated rational function is
+bounded on $[0,K+1]$ and $A_1-z_0=O(r)$. The off-diagonal
+estimate is the adjacent Gram norm ratio.
+Every three-step path of a tridiagonal matrix returning to its
+initial index has at least one diagonal step. Hence, using
+$K\ge r$,
+\[
+     \max_{0\le a<r}|(B^3)_{aa}|
+        \le C(r^3+Kr^2)\le C' Kr^2 .
+\]
+Here one takes the cube before compressing. This includes the
+paths which leave the first $r$ coordinates. Consequently,
+\begin{equation}\label{eq:trace}
+ \big|e_3\operatorname{tr}[B^3]_r\big|
+     \le C r^3/n^3,\qquad
+          \|e_3[B^3]_r\|\le C r^{3/2}/n^2 .
+\end{equation}
+
+Put $A_*=[E(J)-I]_r=e_3[B^3]_r+R$. The series can be used in
+operator norm since $c$ is fixed small enough.
+For $h=4,5$, \eqref{eq:small} gives the contribution
+$O(r^2/n^3+r^{5/2}/n^4)$ to $\|R\|$. From $h=6$ through $n$
+use the geometric upper bound with base
+\[
+           C n^{-2/3}(\sqrt r+n^{1/6})=o(1)
+\]
+by $\sqrt{r+h}/h^{1/3}\le\sqrt r+n^{1/6}$. Above $n$ use
+$(C K/n^2)^h$ with $C K/n^2\le1/2$ after decreasing $c$.
+Together,
+\[
+   \|R\|\le C\left(\frac{r^2}{n^3}
+       +\frac{r^{5/2}}{n^4}+\frac{r^3}{n^4}
+       +\frac1{n^3}+2^{-n}\right).
+\]
+For $r=O(n)$ we have $\|A_*\|=O(n^{-1/2})$ and hence
+$\det(I+A_*)>0$, by continuity on the line segment from the
+identity in the ball of radius one. For the scalar coefficient
+use $r=1$, $K=k$. The relative error is $O(n^{-3})$ by
+\eqref{eq:trace} and the last remainder bound. Its $r$th power
+is $1+O(n^{-2})$ on the full range. The factor $A$ and all
+geometric rescalings cancel. By \eqref{eq:snb-det} at $c_b=k+b$,
+the resulting formula is
+\[
+ \frac{\Delta_r(j)}{p_j^r}
+ = (1+O(n^{-2})) \det[E(J)]_r
+     \prod_{\ell=0}^{r-1}
+         \left(\frac{\ell!\,k!}{(k+\ell)!}
+             \prod_{a=0}^{k-1}(1-\ell/(\lambda+a))\right).
+\]
+
+\subsection{The logarithm of the leading block}
+We claim
+\begin{equation}\label{eq:lin-J}
+ \log\det[E(J)]_r
+        =e_3\operatorname{tr}[B^3]_r+
+         e_4\operatorname{tr}[B^4]_r+O(n^{-1/2}).
+\end{equation}
+For details, $\|B^h\Pi_r\|=O_h(n^{3h/2})$ for fixed $h$.
+The cubic and quartic contributions to $[E(J)-I]_r$ are
+$O(n^{-1/2})$ and $O(n^{-1})$ in operator norm, respectively.
+The fifth is $O(n^{-3/2})$. The sixth coefficient is
+$e_6=e_3^2/2+O(n^{-11})$ by the triple zero of $\log E$
+and its Cauchy estimate. For $7\le h\le n$, the geometric
+majorant from the leading block argument has base $O(n^{-1/6})$.
+For $h=7,8$ the coefficients of $\log E$ in these degrees are $O(n^{1-2h})$,
+and products from the exponential have at most two factors, so
+$e_h=O(n^{2-2h})$ for $h=7,8$. Thus the sum from degree seven
+is $O(n^{-3/2})$, including the geometric tail above $n$.
+
+In the logarithm of the determinant the terms besides those
+displayed in \eqref{eq:lin-J} therefore reduce, up to
+$O(r n^{-3/2})$, to
+\[
+       \frac{e_3^2}{2}\operatorname{tr}
+              \big([B^6]_r-([B^3]_r)^2\big)=O(n^{-1}).
+\]
+Indeed only the last three diagonal entries of this difference
+can be nonzero, and each is $O(n^9)$ by the operator bounds.
+
+Write $x=k/\lambda$, $v=(1+x)^{-1}$, $b=kv^3$.
+For the diagonal $d_a=B_{aa}$ and the signed products
+$q_a=B_{a,a-1}B_{a-1,a}$, interpreted as zero across a boundary,
+we have for $0\le a\le r+4$ within the matrix
+\begin{equation}\label{eq:lin-tri}
+       d_a=v^2(r+2(x-1)a)+O(1),\qquad
+       q_a=-ba+O(n^2).
+\end{equation}
+Indeed, for $A_a$ in the monic recurrence,
+\[
+ A_a-a z_0=\frac{a(r+(x-1)a)}
+                 {(1+x)(1+x+(r-2a)/\lambda)}.
+\]
+Replacing the last factor in the denominator by $1+x$ gives
+a remainder whose derivative in $a$ is $O((r+5)^2/\lambda)=O(1)$.
+Take the first difference to get the estimate for $d_a$.
+For $1\le a\le K$, with $f(y)=1+y/\lambda$, cancellation in the
+Gram norm ratio gives
+\[
+ q_a=-a(K-a+1)
+ \frac{f(-a)f(K-a+1)}
+ {f(K-2a)f(K-2a+1)^2 f(K-2a+2)}.
+\]
+This proves the second estimate since $K=k+O(n)$.
+
+With $q_0=q_{K+1}=0$, the same estimate holds at both boundaries,
+since $K+1\le r+4$ implies $k\le4$. In the following path
+estimates one can extend the diagonal formula to the few missing
+indices and keep the missing off-diagonal products zero.
+For $0\le a<r$ the returning paths of lengths three and four give
+\begin{align*}
+ (B^3)_{aa}&=-6ba\,v^2(r+2(x-1)a)+O(n^3),\\
+ (B^4)_{aa}&=6b^2a^2+O(n^5).
+\end{align*}
+For the cube the six paths with one diagonal step have the same
+leading product, by \eqref{eq:lin-tri} also at indices differing
+by $O(1)$. The remaining path contributes $O(n^3)$. For the
+fourth power the six paths without diagonal steps have two
+paired traversals, and paths with at least two diagonal steps
+cost $O(n^5)$ each. This use of full powers includes paths that
+leave the leading block. Summing gives
+\begin{align*}
+ \operatorname{tr}[B^3]_r&= k v^5(1-4x)r^3+O(n^4),\\
+ \operatorname{tr}[B^4]_r&= 2 k^2 v^6 r^3+O(n^6).
+\end{align*}
+
+It remains to refine the negative binomial factor. Put
+$H_1=\lambda^{-1}-(\lambda+k)^{-1}$ and
+$H_2=\lambda^{-2}-(\lambda+k)^{-2}$.
+The trapezoid estimate for the first reciprocal sum and
+integral comparison for the next two give
+\begin{align*}
+ \sum_{j'=0}^{k-1}(\lambda+j')^{-1}
+    &=\log(1+x)+H_1/2+O(\lambda^{-2}),\\
+ \sum_{j'=0}^{k-1}(\lambda+j')^{-2}
+    &=H_1+O(\lambda^{-2}),\\
+ \sum_{j'=0}^{k-1}(\lambda+j')^{-3}
+    &=H_2/2+O(\lambda^{-3}).
+\end{align*}
+Expanding through the cubic term in the logarithm therefore gives
+\begin{align*}
+ &\sum_{\ell=0}^{r-1}\sum_{j'=0}^{k-1}
+             \log(1-\ell/(\lambda+j'))-\binom r2\log v\\
+ &\hspace{5mm}=-\frac{H_1}2\sum_{\ell<r}(\ell+\ell^2)
+              -\frac{H_2}6\sum_{\ell<r}\ell^3+O(n^{-1})
+       =-\frac{r^3}{6}H_1-\frac{r^4}{24}H_2+O(n^{-1}).
+\end{align*}
+The accumulated fourth-order remainder is
+$O(r^5/\lambda^3)=O(n^{-1})$.
+Finally let $\kappa_3,\kappa_4$ denote the third and fourth
+logarithmic derivatives at the saddle oriented from the nearer
+end. Then $\kappa_3^2=T'''(s_j)^2$, $\kappa_4=T^{(4)}(s_j)$.
+Differentiating the matching identity gives
+\begin{align*}
+ \kappa_3&=k(1+x)(1+2x)+6z_0^3e_3,\\
+ \kappa_4&=k(1+x)(1+6x+6x^2)+36z_0^3e_3+24z_0^4e_4 .
+\end{align*}
+Substitution using $\sigma_j^2=k(1+x)$ and $z_0=kv$ yields exactly
+\[
+ {\cal U}_j=-H_1/6+
+           k v^5(1-4x)e_3+2k^2v^6e_4-6k^3v^9e_3^2 .
+\]
+The last term is $O(n^{-4})$. Combining the preceding calculations
+proves \eqref{eq:one} with \eqref{eq:lin-edge}, with logarithmic
+error $O(n^{-1/2})$. In particular $\mathcal U_j=O(n^{-2})$ there.
+The second difference in $r$ is $O((r+1)/n^2+(r+1)^2/n^4)$.
+
+This proves the assertions in the present range, including
+\eqref{eq:size} and \eqref{eq:lin-first}. For
+$k=\lfloor c'N\rfloor$, $0<c'<c_*$, $r\sim u n^{2/3}$,
+we have $\mathcal U_j=-H_1/6+O(n^{-3})$. Since
+$\lambda=N+O(n)$, the correction tends to
+$-u^3c'/(3(1+c'))$, proving Corollary~\ref{cor:sharp}.
+
+\section{A contour determined by the semicircle measure}\label{sec:equil}
+For $k>c_*N$ and $r\le cn$, the determinant integral involves
+a growing number of variables. A small error in the one-variable
+potential can become large after integration. We choose the
+contour to cancel the whole term linear in the fluctuations of
+the empirical measure.
+
+\subsection{The central integral}
+We have
+\(c' n\le\sigma\le C n^2\).
+Put \(s=s_j\), give \(X\) the law proportional to \(p_l e^{sl}\),
+and set
+\[
+  M(z)=\mathbb E e^{z(X-j)/\sigma},\qquad
+  G(z)=\log M(z),\quad G(0)=0,\qquad \phi(x)=M(ix).
+\]
+Write \(V(y)=\prod_{i<j}(y_j-y_i)\) and
+\(Z_r=(2\pi)^{r/2}\prod_{i=1}^r i!\).
+The integral to be estimated is
+\begin{equation}\label{eq:bulk-int}
+ I_r=\int_{[-\pi\sigma,\pi\sigma]^r}
+       \prod_i\phi(x_i)
+       \prod_{i<j}
+         \left(2\sigma\sin\frac{x_j-x_i}{2\sigma}\right)^2
+                                         \,dx_1\cdots dx_r .
+\end{equation}
+Fourier inversion gives the determinant identity
+\cite[Lemma 1]{Katkova}
+\[
+  \frac{\Delta_r(j)}{p_j^r}
+   =\frac{I_r}{r!(2\pi)^r\sigma^{r^2} b_0^r},\qquad
+   b_0=\mathbb P(X=j).
+\]
+Indeed diagonal similarity first reduces the normalized
+minor to \(\det(b_{d-c})_{0\le c,d<r}/b_0^r\), where
+\(b_l=\mathbb P(X=j+l)\).
+Before scaling the angles by \(\sigma\), expand the determinants
+with entries \(e^{ic\theta_l}\) and \(e^{-id\theta_l}\).
+Their product is the squared chord Vandermonde, and integration
+against \(\prod_l\phi(\sigma\theta_l)\,d\theta_l/(2\pi)\)
+gives \(r!\det(b_{d-c})\) by permuting the variables.
+The integrand in \eqref{eq:bulk-int} is entire in each
+coordinate. The squares here are ordinary analytic squares.
+
+
+\subsection{Gaussian estimates}
+Write $\mathbb P_r$ for the measure with density
+\(Z_r^{-1}V(y)^2 e^{-\sum y_i^2/2}\) on \(\mathbb R^r\).
+The normalization follows by replacing the powers in both
+Vandermonde determinants by monic Hermite polynomials, whose
+squared norms are \(\sqrt{2\pi}\,j!\) in degree \(j\).
+For all sufficiently large fixed $B$,
+\begin{equation}\label{eq:bulk-Gtail}
+  \mathbb P_r\!\left(\max_i|Y_i|>B\sqrt r\right)
+       \le e^{-c B^2 r}.
+\end{equation}
+Indeed the variable $x$ of largest modulus controls all its
+$r-1$ differences by $2|x|$. Its integral on this range with
+these squared differences is at most
+$e^{-B^2 r/4}C^r(r-1)!$ by Gaussian moments. The other variables
+contribute $Z_{r-1}$ and there are $r$ choices for the first.
+Since $r(r-1)! Z_{r-1}/Z_r=(2\pi)^{-1/2}$ the result follows.
+
+We recall a Gaussian estimate for this eigenvalue law.
+If a real symmetric function \(f\) of the coordinates of \(Y\)
+is \(L_f\)-Lipschitz in Euclidean distance, then for real \(t\)
+\begin{equation}\label{eq:bulk-gaussian}
+  \mathbb E_r e^{t(f-\mathbb E_r f)}
+                  \le \exp(\pi^2t^2 L_f^2/8).
+\end{equation}
+Here is a proof. Give the real vector space of complex Hermitian
+\(r\)-by-\(r\) matrices the Euclidean norm
+\(\|A\|^2=\operatorname{tr}(A^2)\). The eigenvalues of a standard
+Gaussian vector in this space have the stated law in random
+order. Indeed, away from repeated eigenvalues the differential in
+an eigenbasis has diagonal entries \(dy_i\) and off-diagonal
+entries \((y_i-y_j)\) times the corresponding infinitesimal unitary
+coordinates, up to sign. Each pair has two real coordinates.
+The resulting volume factor is \(V(y)^2\) times a factor
+independent of \(y\), and repeated eigenvalues have measure zero.
+By the Hoffman--Wielandt inequality the ordered eigenvalue
+map has Lipschitz constant one.
+To see this, diagonalize two matrices \(A,B\). Then
+\(\operatorname{tr}(AB)\) is the pairing of their eigenvalues
+via the doubly stochastic matrix of squared moduli of a unitary
+matrix. It is at most the pairing in the same order, by rearrangement
+and the convex hull description of doubly stochastic matrices.
+Expanding \(\|A-B\|^2\) proves the assertion.
+
+It remains to check \eqref{eq:bulk-gaussian} for an
+\(L_f\)-Lipschitz function of a standard Gaussian vector \(X\).
+We recall the rotation proof of Pisier's inequality in Maurey's
+form, as in \cite[Theorem 1.1]{BV}. One can first smooth the
+function by convolution, preserving the bound.
+For an independent copy \(X'\), put
+\(X_\theta=X\sin\theta+X'\cos\theta\).
+By Jensen's inequality first in \(X'\), then in \(\theta\),
+\[
+ \mathbb E e^{t(f(X)-\mathbb Ef(X))}
+  \le \mathbb E e^{t(f(X)-f(X'))}
+  \le \frac2\pi\int_0^{\pi/2}
+       \mathbb E\exp\left(\frac{\pi t}2
+        \langle\nabla f(X_\theta),X_\theta'\rangle\right)d\theta,
+\]
+where \(X_\theta'\) denotes the derivative with respect to
+\(\theta\). The two Gaussian vectors inside the expectation are
+independent before applying \(\nabla f\), proving
+\eqref{eq:bulk-gaussian} by conditioning. Smooth approximation
+then gives the general case.
+
+
+\subsection{Asymptotics for the integral}
+\begin{proposition}\label{prop:eq}
+Use the notation \(M,G,\sigma,b_0,\phi,I_r,Z_r\) of this section. Suppose \(r\to\infty,\ r\le C_0 n\),
+\(c_0 n\le\sigma\le C_0 n^2\), and
+\[
+   |\phi(x)|\le C_0(e^{-c_0 x^2}+e^{-c_0 n^2}),
+               \qquad |x|\le\pi\sigma,\quad x\in\mathbb R .
+\]
+There is a sufficiently large fixed \(D\), depending only on
+\(c_0,C_0\), with the following property. If
+\[
+   W(z)=r^{-1}G(i\sqrt r\,z)=-z^2/2+o(1)
+                     \qquad (|z|\le 2D)
+\]
+with analytic \(W\) and uniform complex error, then
+\[
+             I_r=(1+o(1)) Z_r\exp(r^2 c_r)
+\]
+for a real number \(c_r=o(1)\) specified below. In particular
+the consecutive minor is strictly positive for large \(n\).
+\end{proposition}
+All limits in this argument apply to every sequence obeying these
+conditions. We work at eigenvalue scale one and put
+\[
+ h=\sqrt r/(2\sigma),\quad s_h(z)=\sin(hz)/h,\qquad
+ d\mu(t)=\tfrac1{2\pi}\sqrt{4-t^2}\,{\bf1}_{|t|\le2}\,dt .
+\]
+Here \(h=o(1)\). Set \(D=8B\) for a fixed \(B>4\) to be chosen
+large at the end.
+
+\subsection{Constructing the contour}
+We seek \(f(u)=u+g(u)\) and a constant \(\ell\) satisfying
+\begin{equation}\label{eq:eqmap}
+      W(f(u))+u^2/2+2\int K_f(u,v)\,d\mu(v)=\ell,
+   \qquad
+      K_f(u,v)=\log\frac{s_h(f(u)-f(v))}{u-v} .
+\end{equation}
+At \(h=0\) this is the single-variable free transport equation
+of Guionnet and Shlyakhtenko \cite[Section 1.6]{GS}, with the
+sign convention for \(W\) in the exponent. At small nonzero
+\(h\), setting \(F=\tan(h f)/h\) gives
+\[
+ s_h(f(u)-f(v))=
+ \frac{F(u)-F(v)}{\sqrt{1+h^2F(u)^2}\sqrt{1+h^2F(v)^2}}.
+\]
+Thus, up to an additive constant, it is the same equation with
+potential \(W(\arctan(hz)/h)-\log(1+h^2z^2)\).
+We give the argument directly for the sine kernel, allowing
+complex analytic perturbations on a fixed disk.
+
+The quotient at \(u=v\) is \(f'(u)\). We use
+\(\operatorname{sinc} z=\sin(z)/z\), with value one at zero.
+Use the Banach algebra of power series with norm
+\(\|g\|_D=\sum_{j\ge0}|g_j|D^j\), and let \(\Pi\) remove the
+constant term. For \(|v|\le2\),
+\[
+    \left\|\frac{g(u)-g(v)}{u-v}\right\|_D
+             \le (D-2)^{-1}\|g\|_D
+\]
+as a function of \(u\), by summing the divided differences of
+monomials. With \(V=W+z^2/2\) and \(\operatorname{id}(u)=u\),
+the equation after removal of the constant term is
+\[
+ g(u)=\frac1u\Pi\left(
+     -g(u)^2/2+V(u+g(u))
+          +2\int K_{\operatorname{id}+g}(u,v)\,d\mu(v)\right).
+\]
+For \(\|g\|_D\le1\), the kernel is the sum of the logarithms of
+\(1+(g(u)-g(v))/(u-v)\) and
+\(\operatorname{sinc}(h(f(u)-f(v)))\). Both are given by
+convergent series in this algebra. The first has Lipschitz
+constant at most \(1/(D-3)\) in \(g\), by the divided difference
+bound. The second has Lipschitz constant \(O_D(h^2)\), by the
+power series at zero. The composition with \(V\) has Lipschitz
+constant \(o(1)\) by summing
+\(\sum_{j\ge1} j |V_j|(D+1)^{j-1}=o(1)\) using Cauchy on \(2D\).
+Since \(u^{-1}\Pi\) has norm \(1/D\), the map on the right has
+Lipschitz constant at most \(1/2\) for large \(n\). Its value at
+zero has norm \(o(1)\), so it maps the unit ball into itself
+and has a unique fixed point in that ball, of norm \(o(1)\).
+
+Consequently \(\ell=o(1)\). On \(|u|,|v|\le D/2\), the kernel
+is jointly analytic and \(o(1)\) uniformly, since
+\(\sup_{|u|\le D/2}|g'(u)|=o(1)\). All logarithms of quantities
+near one have their branches there. The symmetry
+\(W(-\bar u)=\overline{W(u)}\), the symmetry of \(\mu\) and
+uniqueness give \(f(-\bar u)=-\overline{f(u)}\).
+In particular \(\ell\) and
+\(K_0=\iint K_f(u,v)d\mu(u)d\mu(v)\) are real.
+We put \(c_r=\ell-K_0\).
+
+\subsection{A quadratic fluctuation bound}
+For \(0\le m\le r\), give \(m\) variables \(t_j\) the law
+\[
+ (Z_m^{(r)})^{-1}e^{-r\sum_j t_j^2/2}
+                \prod_{j<k}(t_j-t_k)^2\,dt,\qquad
+               Z_m^{(r)}=r^{-m^2/2}Z_m .
+\]
+These are the eigenvalues of an \(m\)-by-\(m\) principal block of
+a standard Gaussian Hermitian matrix of order \(r\) divided by
+\(\sqrt r\). Write \([t]_B=\max(-B,\min(B,t))\),
+\(\Lambda_m=\sum_{j=1}^m\delta_{[t_j]_B}-r\mu\) and
+\[
+      H_m(z)=\int\frac{d\Lambda_m(t)}{z-t},\qquad |z|=2B .
+\]
+We claim, with \(\langle\cdot\rangle\) denoting normalized
+arc average on this circle, that there is \(\kappa>0\) with
+\begin{equation}\label{eq:eqmgf}
+ \mathbb E \exp\bigl(\kappa\langle |H_r|^2\rangle\bigr)\le C,
+ \qquad |H_m(z)-H_r(z)|\le C(r-m)
+\end{equation}
+under the principal block coupling. Constants can depend on \(B\).
+The second inequality follows by interlacing and truncation,
+one row at a time. At each step the sum of the distances of
+the matched eigenvalues is at most \(2B\), the derivative of
+the test function is at most \(B^{-2}\) on the interval and
+the unmatched term costs at most \(1/B\).
+
+The centered real and imaginary parts of \(H_r(z)\) have
+subgaussian tails uniformly in \(r,z\) by \eqref{eq:bulk-gaussian}. Indeed the Lipschitz constant
+on the scaled eigenvalues is at most \(\sqrt r/B^2\), so after
+rescaling the matrix it is at most \(1/B^2\).
+For the mean put \(F(t)=1/(z-[t]_B)\),
+\(a=r^{-1}\sum_{j=1}^r F(t_j)\). Integration by parts gives
+\[
+    \mathbb E\frac1r\sum_j t_j F(t_j)
+       =\mathbb E\frac1{r^2}\sum_{j,k}
+                      \frac{F(t_j)-F(t_k)}{t_j-t_k} ,
+\]
+where the diagonal stands for \(F'\), defined almost everywhere.
+This follows by pairing the derivatives of the squared
+Vandermonde and also holds for the piecewise smooth Lipschitz
+test used here, by splitting the integral at \(\pm B\).
+Except when \(\max|t_j|>B\), the left integrand is \(za-1\)
+and the right one is \(a^2\). The exceptional event has probability
+at most \(e^{-c r}\) for large fixed \(B\), by the ordered Gaussian
+tail estimate with cutoff \(B\sqrt r\).
+All integrands are bounded in \(L^2\), since the divided
+differences are bounded and
+\(\mathbb E\sum_j t_j^2=r\). Hence
+\[
+     z\mathbb E a-1=(\mathbb E a)^2+O(r^{-2}),
+\]
+using the centered variance estimate. The semicircle transform
+\(a_0=\int(z-t)^{-1}d\mu(t)=(z-\sqrt{z^2-4})/2\), with
+\(a_0\sim 1/z\) at infinity, satisfies \(za_0-1=a_0^2\).
+The formula follows directly by putting \(t=2\cos x\).
+Since \(|z-\mathbb E a-a_0|\ge B\),
+\(|\mathbb E H_r(z)|=O(r^{-1})\). Combining this with the
+subgaussian tails and Jensen's inequality for the arc average
+proves \eqref{eq:eqmgf}.
+
+Let \(Q_m=\iint K_f(u,v)d\Lambda_m(u)d\Lambda_m(v)\). With
+\(\eta=\sup_{|u|,|v|\le 2B}|K_f(u,v)|=o(1)\), the two Cauchy
+formulas on \(|z|=2B\) give
+\[
+ |Q_m|\le C_B\eta\langle |H_m|^2\rangle
+       \le C'_B\eta(\langle |H_r|^2\rangle+(r-m)^2).
+\]
+Thus
+\begin{equation}\label{eq:eqfluc}
+    \mathbb E e^{|Q_m|}\le C e^{C_B\eta(r-m)^2},\qquad
+    \mathbb E\!\left[{\bf1}_{\max |t_j|\le B} e^{Q_r}\right]=1+o(1).
+\end{equation}
+For the second statement use \(|e^z-1|\le |z|e^{|z|}\)
+and \eqref{eq:eqmgf}.
+
+\subsection{The integral and the ends of the contour}
+Scale \(x=\sqrt r\,u\) in each variable of \(I_r\).
+The quotient \(I_r/Z_r\) is the integral of
+\[
+          \prod_j\phi(\sqrt r\,u_j)
+                   \prod_{j<k}s_h(u_j-u_k)^2
+\]
+on \([-\pi\sigma/\sqrt r,\pi\sigma/\sqrt r]^r\), divided by
+\(Z_r^{(r)}\). In each variable replace \([-B,B]\) by
+\(f([-B,B])\) and straight connectors at the two ends,
+leaving the exterior pieces on the real line. The integrand
+is entire. Call variables on the new central arc internal.
+For \(m\) internal variables, their joint contribution including
+all internal differences and Jacobians equals, on \([-B,B]^m\),
+\[
+ e^{-r\sum_j t_j^2/2}\prod_{j<k}(t_j-t_k)^2
+     \exp\{mr\ell-r^2K_0+Q_m\}.
+\]
+Indeed the diagonal values \(K_f(t,t)=\log f'(t)\) account
+exactly for the Jacobian, and the exponent relative to the
+Gaussian integrand is
+\[
+  r\sum_j (W(f(t_j))+t_j^2/2)+
+           \sum_{j,k}K_f(t_j,t_k).
+\]
+Equation \eqref{eq:eqmap} gives the asserted formula after
+centering the empirical measure at \(r\mu\), even when \(m<r\).
+For the algebra of this expansion compare \cite[(2.1)--(2.3)]{Sh}
+and \cite[(4.9)--(4.14)]{BLS}.
+Thus the term with \(m=r\) has the required equivalent by
+\eqref{eq:eqfluc}. In absolute value the integrated internal
+factors cost at most
+\[
+          C Z_m^{(r)}\exp\{r^2 c_r+o(1)(r-m)r\}
+\]
+with an error uniform in \(m\).
+
+Suppose \(l=r-m\ge1\). Order the \(l\) external variables by
+decreasing \(\rho=\max(B,|u|)\), counting connectors as external.
+For the \(i\)-th in that order, with \(q=r-i\), the \(q\)
+remaining scaled sine differences have modulus at most \(C\rho\)
+each. This uses \(|\Im u|=o(1)\) on the entire path and
+\(|s_h(w)|\le |w| e^{h|\Im w|}\).
+After forgetting the ordering, the one-dimensional integral
+of its absolute factor multiplied by \((C\rho)^{2q}\) is at most
+\begin{equation}\label{eq:eqcost}
+          C_1^{q+1} r^{-q-1/2} q!\,e^{-c_1 B^2 r}
+\end{equation}
+for constants independent of sufficiently large fixed \(B\)
+and all sufficiently large \(n\) depending on \(B\).
+On the connectors, length \(o(1)\), the absolute factor is
+at most \(e^{-r B^2/3}\) by the hypothesis on \(W\).
+On \(B\le |u|\le n/\sqrt r\) it is at most \(C e^{-c r u^2}\).
+Both estimates give \eqref{eq:eqcost} by reserving part of
+the exponential for the cutoff and using
+\(v^q e^{-v}\le q!\) for \(v\ge0\). On the connectors one
+can reserve a further fixed part of the exponential for the
+factor \(r^{-1/2}\).
+On the remaining pieces the bound is
+\(\exp(-c n^2+O((q+1)\log n))\), since \(\sigma\le C_0 n^2\).
+This too suffices uniformly for \(q<r\le C_0n\).
+
+There are at most \(r!/m!\) choices for the ordered external
+variables. The exact cancellation
+\[
+ \frac{r!}{m!}\frac{Z_m^{(r)}}{Z_r^{(r)}}
+             \prod_{q=m}^{r-1}r^{-q-1/2}q!=(2\pi)^{-l/2}
+\]
+shows that for large fixed \(B\) the sum of all such terms,
+divided by \(e^{r^2 c_r}\), has modulus at most
+\[
+              C\sum_{l=1}^r \exp(-c_2 B^2 r l)=o(1).
+\]
+This proves Proposition~\ref{prop:eq}.
+
+\subsection{Application of the disk bound}
+At each saddle with \(k>c_*N\) we have proved that
+\(M\) is nonvanishing for \(|z|\le c_2\sqrt n\), with \(c_2>0\)
+independent of the saddle. By Section~\ref{sec:saddles},
+\[
+          |G(z)|\le C n,\qquad |z|\le c_2\sqrt n/2 .
+\]
+For real \(|z|\) in this last interval the real third derivative
+estimate at all intermediate tilts gives
+\(G(z)=z^2/2+O(n^{-1+\epsilon}|z|^3)\) for any fixed
+\(\epsilon>0\). For \(|s|\ge1/2\) the same estimate follows by Cauchy with radius comparable to
+\(\sigma\ge c n\).
+Consequently \(n^{-1}G(\sqrt n\,z)\to z^2/2\) uniformly
+on \(|z|\le c_2/4\) by normal families and uniqueness from
+the real interval. This applies uniformly in the saddle, since
+it holds for every choice of a sequence of saddles.
+Dividing the difference by \(z^2\) preserves uniform convergence
+to zero by the maximum principle. Hence the hypothesis on \(W\)
+in Proposition~\ref{prop:eq} holds for
+\(r\le c_3 n\) with \(2D\sqrt{c_3}<c_2/4\).
+For fixed $r$ we have $I_r/Z_r\to1$.
+Indeed on the real axis the scaled sines in \eqref{eq:bulk-int}
+are bounded in modulus by the corresponding differences.
+On the box $\max |x_i|\le n$ use \eqref{eq:standard} and
+dominated convergence. The complementary part is exponentially
+small by the same bound and $\sigma=O(n^2)$.
+
+\section{Corrections in the interior}\label{sec:lin-corr}
+For $k>c_*N$ we take
+\begin{equation}\label{eq:lin-bulk}
+ C_r(j)=r^2 c_j(r/n)+
+               \sum_{\ell=0}^{r-1}\sum_{a=1}^{\ell}\log(1+a/k).
+\end{equation}
+Here $c_j$ is an analytic function near zero obtained as follows.
+
+\subsection{Dependence on the order in the semicircle contour}
+
+Write $s=s_j$, $\sigma=\sigma_j$. Use the
+semicircle construction with
+\[
+ W_w(u)=\frac{G(i\sqrt n\,w u)}{n w^2},\qquad
+ h_w=\frac{\sqrt n\,w}{2\sigma},
+\]
+removing the singularity at $w=0$. The normal family argument
+gives $W_w(u)=-u^2/2+o(1)$ uniformly for $|u|\le2D$ and all
+complex $|w|\le w_0$, where $w_0>0$ is fixed and small.
+Thus the contraction constructing $f_w$ is uniform on this
+disk and the iterates converge to a holomorphic function of
+$w$ in the power series norm. By uniqueness
+$f_{-w}(u)=-f_w(-u)$, since $W_{-w}(u)=W_w(-u)$ and the
+sinc function is even. Hence
+\[
+ c_j(w^2)=\ell_w-\iint K_{f_w}(u,v)\,d\mu(u)d\mu(v)
+\]
+defines a holomorphic $c_j(\rho)$ for $|\rho|<w_0^2$,
+with $c_j(0)=0$ and $\sup|c_j|=o(1)$ there. It is real on the
+real interval by symmetry. At $w=\sqrt{r/n}$ this definition
+gives exactly the correction in the semicircle integral.
+
+For the scalar normalization one has
+$\sqrt{2\pi}\sigma b_0=1+o(n^{-1})$ uniformly.
+Indeed the same normal family estimate and Cauchy's inequalities
+give, for $|x|\le\log n$,
+\[
+ G(ix)=-x^2/2-iax^3+O(\eta_n n^{-1}|x|^4),
+       \qquad |a|\le\eta_n n^{-1/2},\quad \eta_n\to0 .
+\]
+Expand the exponential to first order in the purely imaginary
+cubic, whose integral vanishes by oddness. The integrated error
+is $O((\eta_n+\eta_n^2)/n)$ by the Gaussian fourth and sixth
+moments. The real Fourier bound controls the tails.
+Consequently the determinant identity and the semicircle integral
+yield
+\[
+ \frac{\Delta_r(j)}{p_j^r}=(1+o(1))\sigma^{-r(r-1)}
+                  \left(\prod_{\ell<r}\ell!\right)\exp(r^2c_j(r/n)).
+\]
+For fixed $r$ the same formula follows by Gaussian convergence
+in the integral, since $r^2c_j(r/n)=o(1)$ then. The
+formula is uniform by subsequences. This proves \eqref{eq:one} with \eqref{eq:lin-bulk}.
+
+Take $c<w_0^2/4$. Cauchy's estimates show that
+$c_j,c'_j,c''_j=o(1)$ uniformly on $|\rho|\le2c$.
+The second derivative of $r^2 c_j(r/n)$ in the real variable
+$r$ is
+\[
+          2c_j(\rho)+4\rho c'_j(\rho)+\rho^2 c''_j(\rho),
+                           \qquad \rho=r/n .
+\]
+This proves the second difference bound. The double sum in
+\eqref{eq:lin-bulk} has second difference $\log(1+r/k)=O(1/n)$,
+as $k>c_*N$. At $k=0$ the triangular formula is exact.
+Desnanot--Jacobi now gives \eqref{eq:curv} by taking the
+ratio $D_{r-1}(j)D_{r+1}(j)/D_r(j)^2$.
+
+\subsection{First coefficient and finite evaluation}
+
+To compute $c'_j(0)$, set
+\[
+ A=-\frac{i\sqrt n\, T'''(s)}{6\sigma^3},\qquad
+ B=\frac{n T^{(4)}(s)}{24\sigma^4}.
+\]
+The first terms of $W_w(u)$ are $-u^2/2+Awu^3+Bw^2u^4$.
+Writing $f_w(u)=u+w g_1(u)+w^2g_2(u)+\cdots$, the coefficient
+of $w$ in the defining equation gives $g_1=A(u^2+2)$,
+by substitution and the contraction for the linearized equation.
+Write $\mathfrak Dg(u,v)=(g(u)-g(v))/(u-v)$.
+For any analytic $g$ in the construction,
+\[
+      \int u g(u)\,d\mu(u)=\iint\mathfrak D g(u,v)\,d\mu(u)d\mu(v),
+\]
+as follows for monomials from the semicircle moment recursion
+$za_0-1=a_0^2$ and then by summation. In the identity
+\[
+ c_j(w^2)=\int\big(W_w(f_w(u))+u^2/2\big)\,d\mu(u)
+                      +\iint K_{f_w}(u,v)\,d\mu(u)d\mu(v),
+\]
+the terms linear in $g_2$ therefore cancel. Using
+$\int u^2\,d\mu=1$ and $\int u^4\,d\mu=2$, we obtain
+\begin{align*}
+ c'_j(0)
+ &=\int\left(-g_1(u)^2/2+3Au^2g_1(u)+Bu^4\right)\,d\mu(u)\\
+ &\quad-\iint\left(\tfrac12(\mathfrak Dg_1)^2
+                 +\frac{n}{24\sigma^2}(u-v)^2\right)d\mu(u)d\mu(v)\\
+ &=6A^2+2B-\frac{n}{12\sigma^2}
+   =n\left({\cal U}_j-\frac1{6k}\right).
+\end{align*}
+
+For a quantitative remainder, use the complex fourth-order
+estimate in the uniform saddle section. For each fixed small
+$\delta,\varepsilon>0$ it gives, on
+$|w|\le n^{-\delta}$ and $|u|\le2D$,
+\[
+ W_w(u)=-u^2/2+Awu^3+
+                  O_{\delta,\varepsilon}(n^{-1+\varepsilon}|w|^2),
+               \qquad |A|\le C_\varepsilon n^{-1/2+\varepsilon}.
+\]
+Here the standardized argument has size at most $2D n^{1/2-\delta}$,
+so that any fixed larger exponent below $1/2$ suffices.
+The contraction now gives
+$\|f_w-\operatorname{id}\|_D=O(n^{-1/2+\varepsilon}|w|)$.
+In the last integral identity for $c_j$, all terms linear
+in $f_w-\operatorname{id}$ from the Gaussian and the divided
+difference cancel by the same semicircle identity, and the
+integral of $Awu^3$ vanishes by symmetry.
+Since the sinc logarithm is $O(n^{-1}|w|^2)$, this yields
+\[
+             |c_j(\rho)|\le C_{\delta,\varepsilon}
+                        n^{-1+2\varepsilon}|\rho|,
+                   \qquad |\rho|\le n^{-2\delta}.
+\]
+For $r\le n^\beta$, fixed $\beta<1$, choose $2\delta<1-\beta$.
+Cauchy's estimate for $c_j(\rho)/\rho$ gives
+\[
+ r^2 c_j(r/n)
+    =\frac{r^3}{n}c'_j(0)+
+           O_{\delta,\varepsilon}(r^4 n^{-3+2\varepsilon+2\delta}).
+\]
+The double sum in \eqref{eq:lin-bulk} equals
+$(r^3-r)/(6k)+O(r^4/k^2)$. Together these estimates prove
+\eqref{eq:lin-first} by choosing $\delta,\varepsilon$ sufficiently
+small, with \eqref{eq:lin-edge} handling the two ends.
+They also show, on each fixed sublinear power range $r\le n^\beta$,
+\[
+ C_r(j)=O_{\beta,\varepsilon}(n^{-2+\varepsilon}r^3),\qquad
+ C_{r+1}(j)-C_r(j)=O_{\beta,\varepsilon}(n^{-2+\varepsilon}(r+1)^2)
+\]
+for any $\varepsilon>0$, by the derivative bound on the smaller
+disk and an adjustment of $\varepsilon$.
+
+Finally, the term $r^2c_j(r/n)$ can always be evaluated to
+additive error $o(1)$ with finitely many derivatives. For
+$r\le cn$, truncate $c_j$ through degree
+$m=\lceil 4\log_2 n\rceil$ at zero. The cost is $O(r^2 2^{-m})$
+by the uniform bound on $|\rho|\le2c$. On a fixed range
+$r\le n^\beta$ it suffices to use a fixed $m$ such that
+$(m+1)(1-\beta)>2\beta$. Through degree $m$ one needs just
+the Taylor coefficients of $G$ through degree $2m+2$.
+Indeed, at order $w^h$ the unknown $g_h$ satisfies a linear
+equation with left side
+\[
+      \Pi\left(u g_h(u)-2\int\mathfrak Dg_h(u,v)\,d\mu(v)\right).
+\]
+Its right side is a known polynomial by induction. On
+polynomials this left side has leading term from $u g_h(u)$
+and is triangular after removal of the constant term.
+Solving in descending degree gives a polynomial solution, unique
+in the analytic class by linear contraction. Thus only polynomial
+arithmetic and semicircle moments are needed.
+
+
+This completes the proof of Theorem~\ref{th:asym}.
+
+\section{The band and arbitrary minors}
+We prove the lower bound of Theorem~\ref{th:pf}. A real matrix
+supported in the band $0\le b-a\le L$ has a zero minor whenever
+the diagonal of that minor leaves the band. Indeed if $b_i<a_i$
+the first $i$ columns can be assigned only to the first $i-1$
+rows. If $b_i>a_i+L$ the first $i$ rows can be assigned only
+to the first $i-1$ columns. Call the remaining minors admissible.
+
+For the strict conclusion we adapt the argument of Gasca,
+Micchelli and Pe\~na \cite[proof of Theorem 3.1, (3.4)]{GMP}
+to a band and a finite order. See also Alonso, Pe\~na and
+Serrano \cite[proof of Theorem 1]{APS}. We give the details so that
+no nonnegativity assumption beyond the tested orders is needed.
+Suppose all admissible consecutive minors through order $r$ are
+positive. Induct on the size $h\le r$.
+For row and column lists $a,b$ of an admissible minor, if some
+$b_i<a_{i+1}$ or $b_{i+1}>a_i+L$ for $i<h$, the matrix is
+block triangular. Its determinant is positive by induction.
+Otherwise
+\begin{equation}\label{eq:overlap}
+             a_{i+1}\le b_i<b_{i+1}\le a_i+L\qquad(i<h).
+\end{equation}
+
+First keep the rows consecutive and induct on the column span.
+If there is a gap in the column list, insert any missing index
+$y$ in that gap. Let $x=b_1$, $z=b_h$ and write $C$ for the
+list of interior columns. For $u<v$ among $x,y,z$, write $A_{uv}$
+for the determinant with these rows and columns $C\cup\{u,v\}$
+in increasing order, and $B_u$ for the determinant on the first
+$h-1$ rows with columns $C\cup\{u\}$. The elementary three-column
+Pl\"ucker relation is
+\[
+                         A_{xz} B_y=A_{xy} B_z+A_{yz} B_x .
+\]
+It follows by expansion in the three columns, or by projecting
+modulo the span of the common columns. The signs are unchanged
+by sorting since every product uses $x,y,z$ once apiece.
+All five minors other than $A_{xz}$ are admissible by
+\eqref{eq:overlap}. The two of size $h$ have shorter span.
+Thus $A_{xz}>0$. This proves positivity on consecutive rows and
+arbitrary columns. Now fix arbitrary columns and apply the
+same induction to the row span. The transpose has the reversed
+band, equivalently the original band after translating its column
+indices by $L$. The base case of consecutive rows was just proved.
+This establishes the strict conclusion in every admissible minor.
+Theorem~\ref{th:asym} supplies the required consecutive minors.
+
+
+\section{An upper bound from a complex temperature zero}\label{sec:upper}
+We first give a quantitative version of the variation-diminishing
+argument. The bound uses the exponential moments at the modulus
+of a zero. In particular it can depend on a much smaller scale
+than the degree of the polynomial.
+
+\begin{proposition}\label{prop:wave}
+Let \(X\) have a probability law \((a_j)\)
+on \(\mathbb Z\), with mean \(\mu\). Suppose
+\(\mathbb E e^{i\theta X}=0\) for \(0<\theta\le 1/32\). Put
+\[
+ B=1+\max_{\pm}\log \mathbb E \exp(\pm32\theta(X-\mu)).
+\]
+Then \((a_{j-k})_{j,k\in\mathbb Z}\) has a negative minor of
+order at most \(\lceil16B\rceil\) whenever \(B<\infty\).
+\end{proposition}
+\begin{proof}
+We have \(B\ge1\). The function \(g(z)=\mathbb E e^{i\theta z(X-\mu)}\)
+has modulus at most \(e^B\) on \(|z|\le32\) by convexity. It is holomorphic on the open
+disk and continuous on the closed disk by the moment assumption.
+There is a \(u\in[4\theta,8\theta]\) for which
+\begin{equation}\label{eq:wave-lower}
+                    |\mathbb E e^{iuX}|\ge e^{-8B}.
+\end{equation}
+Indeed interpolate \(g\) at \(m=\lceil2B\rceil\) equally spaced
+points of \([4,8]\), including the endpoints. At zero the error
+is at most \(e^B 3^{-m}<1/2\), by the Cauchy integral for the
+interpolation remainder on \(|z|=32\), since each factor in the
+nodal product ratio is at most \(8/24\). One may approach the
+circle from inside.
+The sum of the absolute Lagrange weights at zero is at most
+\[
+ \sum_{j=0}^{m-1}
+ \frac{(2(m-1))^{m-1}}{j!(m-1-j)!}
+ \le(4e)^{m-1}.
+\]
+As \(g(0)=1\), this proves \eqref{eq:wave-lower}.
+
+Take \(M=\lceil16B/\theta\rceil\) and truncate
+\[
+                 f(x)=\cos(\theta x)+\tfrac1{32}\cos(u x)
+\]
+to the integers \(|k|\le M\), setting it to zero elsewhere.
+Call this input \(b\). Ignoring zero entries, it has at most
+\(2M\theta/\pi+3\le16B\) successive sign blocks. Indeed the
+zeros of \(f\) can occur only where \(|\cos(\theta x)|\le1/32\).
+Each such interval has at most one zero since the derivative
+of the first cosine dominates that of the perturbation.
+
+The convolution \(c_j=\sum_k a_{j-k} b_k\), on the integers
+\(|j-\mu|\le M/2\), differs from
+\[
+       \tfrac1{32}\operatorname{Re}(e^{iuj}\mathbb E e^{-iuX})
+\]
+by at most \(2\mathbb P(|X-\mu|\ge M/2)\le4e^{B-16\theta M}\).
+Here the first wave vanishes under the untruncated convolution.
+Round each successive extremum of the displayed wave in
+\([\mu-M/2+1,\mu+M/2-1]\) to a nearest integer. The resulting
+indices strictly increase since \(u\le1/4\).
+The modulus there is at least \(e^{-8B}\cos(u/2)/32\),
+which exceeds the tail error. Thus the output has at least
+\((M-2)u/\pi-1>16B\) strictly alternating entries in order.
+
+For completeness, suppose all minors through the number of input
+blocks were nonnegative. On the selected output rows take for
+each block the sum of its input columns with weights \(|b_k|\).
+All minors of this rectangular matrix are nonnegative by
+multilinearity and the ordering of the blocks. Its column space
+contains the alternating output, yet it has more rows than columns.
+Take a shortest consecutive dependent interval of rows. For an
+interval of length \(d+1\) the rank is \(d\), so choose \(d\)
+columns of rank \(d\) there. Their signed maximal minors, with
+alternating cofactor signs, give a nonzero row dependence on the
+whole restricted matrix. The scalar product with a strictly
+alternating output cannot vanish. A single zero row is equally
+impossible. This contradiction proves the proposition.
+\end{proof}
+
+We apply the proposition to a critical zero of the Curie--Weiss
+partition function. For the quartic scaling integral and Fisher
+zeros see \cite[Section 3.1]{KBHK}, and for complex temperatures
+away from the critical window see \cite{SZ}. We include a proof
+in our normalization. Write
+\[
+ \mathcal Z_n(z)=2^{-n} n^{-1/4}\sum_{k=0}^n\binom nk
+             \exp\left(\frac{4+z/\sqrt n}{2n}(k-n/2)^2\right).
+\]
+Locally uniformly for complex \(z\) we have
+\begin{equation}\label{eq:cwzero}
+ \mathcal Z_n(z)\longrightarrow
+     \sqrt{2/\pi}\int_{\mathbb R}\exp(-4y^4/3+zy^2/2)\,dy .
+\end{equation}
+To see this, put \(x=k/n-1/2\), \(y=n^{1/4}x\). The entropy
+loss from \(1/2\) is
+\[
+ I(x)=(1/2+x)\log(1+2x)+(1/2-x)\log(1-2x)
+                    =2x^2+4x^4/3+\cdots ,
+\]
+with nonnegative even coefficients and continuous endpoint
+values. On \(|x|\le1/4\) Stirling's formula gives
+\(2^{-n}\binom nk\le Cn^{-1/2}e^{-nI(x)}\) and gives the
+prefactor \((1+o(1))\sqrt{2/(\pi n)}\) for bounded \(y\).
+The mesh in \(y\) is \(n^{-3/4}\) and the summands divided
+by this mesh are dominated by \(C e^{-4y^4/3+|z|y^2/2}\).
+On the complementary range the bound \(e^{-nI(x)}\) alone
+gives an exponentially small contribution. This proves the limit.
+
+The entire function on the right of \eqref{eq:cwzero} has
+a nonreal zero. Indeed its modulus is at most \(C e^{C|z|^2}\).
+If it had no zeros its entire logarithm would be a polynomial
+of degree at most two, by Borel--Carath\'eodory and Cauchy's
+estimate on arbitrarily large disks. But at \(z=-x\) for large
+positive \(x\) the integral is comparable to \(x^{-1/2}\) by
+rescaling, whereas its logarithmic modulus would be a polynomial.
+There are no real zeros by positivity. By conjugation and
+Hurwitz's theorem there are bounded zeros \(z_n\) of
+\(\mathcal Z_n\) in the upper half-plane for all sufficiently
+large \(n\).
+
+Set \(s+i\theta=(4+z_n/\sqrt n)/n\), \(q=e^{s+i\theta}\).
+The reciprocal polynomial
+\[
+   F_n(q^{-(n-1)/2}X,q)=
+                  \sum_{k=0}^n\binom nk q^{-k(n-k)/2}X^k
+\]
+vanishes at \(X=1\), by the definition of \(\mathcal Z_n\).
+All powers use the displayed logarithm of \(q\).
+Reciprocity forces its derivative there to vanish as well.
+Consequently \(P(e^{s+i\theta})=0\).
+For the law \(a_j=p_j e^{sj}/P(e^s)\) we have
+\(\theta=O(n^{-3/2})\), and \(T''(s+h)\le C n^4\)
+for \(|h|\le32\theta\) by \eqref{eq:soc-E}.
+The quantity \(B\) in Proposition~\ref{prop:wave} is therefore
+at most \(1+C n^4\theta^2=O(n)\) by Taylor's formula.
+The tilt preserves all minor signs and transposition has no
+effect. This proves \(R_n=O(n)\).
+
+\section{Finite checks}
+Sokal reported coefficient checks through \(n=40\) in
+\cite{Sokal} and \(n=44\) in \cite{Sokal15}.
+The accompanying computations check all \(676\,978\) interior
+log-concavity inequalities for \(3\le n\le64\) by integer arithmetic.
+At \(n=4\), \(P(q)=36+44q+21q^2+6q^3+q^4\) and
+\(\Delta_4(3)=-39\), so higher orders can fail already in small
+degrees.
+
+For $4\le n\le64$ we also computed the largest order $R_n$.
+The following table gives the inclusive intervals of $n$ for each
+value.
+\[
+\begin{array}{c|ccccccccc}
+ R_n & 3&4&5&6&7&8&9&10&11\\
+ n & 4\text{--}5&6\text{--}7&8\text{--}9&10\text{--}11&12\text{--}14&15\text{--}17&18\text{--}20&21\text{--}24&25\text{--}27\\[2mm]\hline
+ R_n & 12&13&14&15&16&17&18&19&20\\
+ n & 28\text{--}31&32\text{--}35&36\text{--}39&40\text{--}43&44\text{--}47&48\text{--}52&53\text{--}56&57\text{--}61&62\text{--}64
+\end{array}
+\]
+After exact coefficient recovery by modular arithmetic and the
+Chinese remainder theorem, the computation uses real ball arithmetic
+in Desnanot--Jacobi until the first failing order. Every tested
+sign was separated from zero. The first negative determinant at
+each $n$ was recomputed by fraction-free integer elimination.
+For instance, at $n=64$ there are $102$ negative consecutive
+minors of order $21$ indexed by $0\le j\le L$, starting at
+$j=17979$. The band argument proves positivity of all admissible
+minors through order $20$. See the accompanying code and
+\texttt{orders.txt} for the individual results.
+The finite checks do not supply an effective threshold for
+Theorem~\ref{th:pf}.
+
+\paragraph{Status.}
+This is an AI-assisted research preprint. It has not undergone
+peer review. The present analytic argument is not formally verified.
+
+\begin{thebibliography}{99}
+\bibitem{AGT}
+M. Adm, J. Garloff and M. Tyaglov,
+\href{https://doi.org/10.1016/j.jmaa.2018.06.065}{Total
+nonnegativity of finite Hurwitz matrices and root location of
+polynomials}, \emph{J. Math. Anal. Appl.} \textbf{467} (2018), 148--170.
+
+\bibitem{APS}
+P. Alonso, J. M. Pe\~na and M. L. Serrano,
+\href{https://doi.org/10.1016/j.cam.2020.113121}{Almost strictly
+sign regular rectangular matrices},
+\emph{J. Comput. Appl. Math.} \textbf{404} (2022), 113121.
+
+\bibitem{BBR}
+K. Banerjee, K. Bringmann and L. Rolen,
+\href{https://arxiv.org/abs/2609.14295}{The Jensen--P\'olya
+program and inequalities for arithmetic sequences},
+arXiv:2609.14295 (2026).
+
+\bibitem{BLS}
+F. Bekerman, T. Lebl\'e and S. Serfaty,
+\href{https://arxiv.org/abs/1706.09663}{CLT for fluctuations
+of $\beta$-ensembles with general potential}, arXiv:1706.09663.
+
+\bibitem{BV}
+S. G. Bobkov and B. Volzone,
+\href{https://arxiv.org/abs/2311.03506}{On Gilles Pisier's
+approach to Gaussian concentration, isoperimetry and
+Poincar\'e-type inequalities}, arXiv:2311.03506.
+
+\bibitem{DeA}
+V. De Angelis,
+\href{https://doi.org/10.1155/S0161171203205056}{Asymptotic
+expansions and positivity of coefficients for large powers of
+analytic functions},
+\emph{Int. J. Math. Math. Sci.} \textbf{2003} (2003), 1003--1025.
+
+\bibitem{GMP}
+M. Gasca, C. A. Micchelli and J. M. Pe\~na,
+\href{https://doi.org/10.1007/BF02145387}{Almost strictly totally
+positive matrices}, \emph{Numer. Algorithms} \textbf{2} (1992),
+225--236.
+
+\bibitem{GKL}
+A. Guionnet, K. Kozlowski and A. Little,
+\href{https://arxiv.org/abs/2411.10610}{Asymptotic expansion
+of the partition function for $\beta$-ensembles with complex
+potentials}, arXiv:2411.10610.
+
+\bibitem{GS}
+A. Guionnet and D. Shlyakhtenko,
+\href{https://arxiv.org/abs/1204.2182}{Free monotone transport},
+\emph{Invent. Math.} \textbf{197} (2014), 613--661.
+
+\bibitem{Kab}
+Z. Kabluchko,
+\href{https://doi.org/10.5802/ahl.227}{Lee--Yang zeroes of the
+Curie--Weiss ferromagnet, unitary Hermite polynomials, and the
+backward heat flow},
+\emph{Ann. Henri Lebesgue} \textbf{8} (2025), 1--34.
+
+\bibitem{Katkova} O. M. Katkova,
+\href{https://arxiv.org/abs/math/0505174}{Multiple positivity
+and the Riemann zeta-function}, arXiv:math/0505174 (2005).
+
+\bibitem{KBHK}
+M. Krasnytska, B. Berche, Yu. Holovatch and R. Kenna,
+\href{https://doi.org/10.1088/1751-8113/49/13/135001}{Partition function zeros
+for the Ising model on complete graphs and on annealed scale-free networks},
+\emph{J. Phys. A} \textbf{49} (2016), 135001.
+
+\bibitem{LHW} S. Li, T. Hu and D. Wang,
+\href{https://arxiv.org/abs/2612.00653}{Plancherel--Rotach
+asymptotics of unitary Hermite polynomials and distribution
+of Lee--Yang zeros of Curie--Weiss model}, arXiv:2612.00653 (2026).
+
+\bibitem{Mich}
+W. Micha{\l}owski,
+\href{https://arxiv.org/abs/2607.16795}{An explicit uniform cubic
+wedge for consecutive Toeplitz minors of the Riemann xi coefficients},
+arXiv:2607.16795 (2026).
+
+\bibitem{PY}
+A. Procacci and S. A. Yuhjtman,
+\href{https://doi.org/10.1007/s11005-016-0918-7}{Convergence of
+Mayer and virial expansions and the Penrose tree-graph identity},
+\href{https://arxiv.org/abs/1508.07379}{arXiv:1508.07379}.
+
+\bibitem{Sch}
+I. J. Schoenberg,
+\href{https://doi.org/10.2307/1970073}{On the zeros of the
+generating functions of multiply positive sequences and functions},
+\emph{Ann. of Math.} \textbf{62} (1955), 447--471.
+
+\bibitem{Schubr}
+S. Schubr,
+\href{https://doi.org/10.5281/zenodo.25639132}{Two clusters
+suffice for Sokal's minimal collision angle conjecture},
+Luminary Research Archive, LO-2026-0682, edition 15,
+25 December 2026.
+
+\bibitem{Sh}
+M. Shcherbina,
+\href{https://arxiv.org/abs/1310.7835}{Change of variables as
+a method to study general $\beta$-models: bulk universality},
+arXiv:1310.7835.
+
+\bibitem{SZ}
+M. Shamis and O. Zeitouni,
+\href{https://doi.org/10.1007/s10955-017-1812-0}{The Curie--Weiss model
+with complex temperature: phase transitions},
+\emph{J. Stat. Phys.} \textbf{172} (2018), 569--591.
+
+\bibitem{Pos}
+\href{https://github.com/mathinfty/binomial-discriminant/blob/c79191b747511775dcb8e4ac553193c75d0ec406/positivity.pdf}{\emph{Positivity of the reduced binomial discriminant}},
+companion preprint with Lean sources, 2026, revision
+\texttt{c79191b}.
+
+\bibitem{Sokal}
+A. D. Sokal,
+\href{https://semflajolet.math.cnrs.fr/wp-content/uploads/2022/03/Sokal-slides-IHP.pdf}{\emph{Coefficientwise total positivity
+(via continued fractions) for some Hankel matrices of combinatorial
+polynomials}},
+S\'eminaire Philippe Flajolet, 5 June 2014, slides 32--34.
+
+\bibitem{Sokal15}
+A. D. Sokal,
+\href{https://www.qmul.ac.uk/maths/media/maths/research/sokal.pdf}{Queen Mary lecture slides} (2015), slide 34.
+\end{thebibliography}
+\end{document}
